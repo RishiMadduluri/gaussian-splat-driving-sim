@@ -1,0 +1,44 @@
+{
+  "name": "synth_variant3",
+  "scale_preset": "rc",
+  "scale": 1.0,
+  "ground_z": 0.0,
+  "bg": [
+    0.55,
+    0.7,
+    0.9
+  ],
+  "source": "synthetic",
+  "num_gaussians": 86999,
+  "road_variant": 3,
+  "varying_width": false,
+  "landmarks_kept": 38372,
+  "landmarks_removed": 7028,
+  "base_scene": "scenes/synth_loop",
+  "T_world_from_ply": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

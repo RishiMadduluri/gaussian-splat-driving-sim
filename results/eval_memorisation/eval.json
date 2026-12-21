@@ -1,0 +1,270 @@
+{
+ "synth_variant1": {
+  "expert_nominal": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "lap_rate_wilson95": [
+    0.51,
+    1.0
+   ],
+   "mean_progress_frac": 1.0,
+   "mean_abs_lat_m": 0.0305,
+   "p95_abs_lat_m": 0.1689,
+   "max_abs_lat_m": 0.1992,
+   "mean_lap_time_s": 9.71,
+   "lateral_estimate_err_m": null,
+   "offroad": 0,
+   "crashes": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.08,
+     "lap_time_s": 9.7,
+     "mean_abs_lat_m": 0.0247,
+     "p95_abs_lat_m": 0.0363,
+     "max_abs_lat_m": 0.0371,
+     "steps": 194,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.0,
+     "lap_time_s": 9.65,
+     "mean_abs_lat_m": 0.0338,
+     "p95_abs_lat_m": 0.0945,
+     "max_abs_lat_m": 0.1684,
+     "steps": 193,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.01,
+     "lap_time_s": 9.8,
+     "mean_abs_lat_m": 0.039,
+     "p95_abs_lat_m": 0.1689,
+     "max_abs_lat_m": 0.1992,
+     "steps": 196,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.08,
+     "lap_time_s": 9.7,
+     "mean_abs_lat_m": 0.0245,
+     "p95_abs_lat_m": 0.0357,
+     "max_abs_lat_m": 0.0359,
+     "steps": 194,
+     "lateral_estimate_err_m": null
+    }
+   ]
+  },
+  "policy_nominal": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "lap_rate_wilson95": [
+    0.51,
+    1.0
+   ],
+   "mean_progress_frac": 1.0,
+   "mean_abs_lat_m": 0.0397,
+   "p95_abs_lat_m": 0.168,
+   "max_abs_lat_m": 0.1983,
+   "mean_lap_time_s": 9.82,
+   "lateral_estimate_err_m": 0.0147,
+   "offroad": 0,
+   "crashes": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.03,
+     "lap_time_s": 9.8,
+     "mean_abs_lat_m": 0.0354,
+     "p95_abs_lat_m": 0.0755,
+     "max_abs_lat_m": 0.0794,
+     "steps": 196,
+     "lateral_estimate_err_m": 0.0145
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.06,
+     "lap_time_s": 9.8,
+     "mean_abs_lat_m": 0.0408,
+     "p95_abs_lat_m": 0.1006,
+     "max_abs_lat_m": 0.1706,
+     "steps": 196,
+     "lateral_estimate_err_m": 0.0154
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.01,
+     "lap_time_s": 9.9,
+     "mean_abs_lat_m": 0.0482,
+     "p95_abs_lat_m": 0.168,
+     "max_abs_lat_m": 0.1983,
+     "steps": 198,
+     "lateral_estimate_err_m": 0.0143
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 19.03,
+     "lap_time_s": 9.8,
+     "mean_abs_lat_m": 0.0342,
+     "p95_abs_lat_m": 0.0754,
+     "max_abs_lat_m": 0.0792,
+     "steps": 196,
+     "lateral_estimate_err_m": 0.0145
+    }
+   ]
+  }
+ },
+ "synth_variant3": {
+  "expert_nominal": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "lap_rate_wilson95": [
+    0.51,
+    1.0
+   ],
+   "mean_progress_frac": 1.0,
+   "mean_abs_lat_m": 0.0508,
+   "p95_abs_lat_m": 0.1754,
+   "max_abs_lat_m": 0.2049,
+   "mean_lap_time_s": 11.4,
+   "lateral_estimate_err_m": null,
+   "offroad": 0,
+   "crashes": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.85,
+     "lap_time_s": 11.4,
+     "mean_abs_lat_m": 0.0462,
+     "p95_abs_lat_m": 0.0836,
+     "max_abs_lat_m": 0.0961,
+     "steps": 228,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.82,
+     "lap_time_s": 11.3,
+     "mean_abs_lat_m": 0.0507,
+     "p95_abs_lat_m": 0.0905,
+     "max_abs_lat_m": 0.1627,
+     "steps": 226,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.88,
+     "lap_time_s": 11.5,
+     "mean_abs_lat_m": 0.063,
+     "p95_abs_lat_m": 0.1754,
+     "max_abs_lat_m": 0.2049,
+     "steps": 230,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.88,
+     "lap_time_s": 11.4,
+     "mean_abs_lat_m": 0.0435,
+     "p95_abs_lat_m": 0.082,
+     "max_abs_lat_m": 0.0956,
+     "steps": 228,
+     "lateral_estimate_err_m": null
+    }
+   ]
+  },
+  "policy_nominal": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "lap_rate_wilson95": [
+    0.51,
+    1.0
+   ],
+   "mean_progress_frac": 1.0,
+   "mean_abs_lat_m": 0.0617,
+   "p95_abs_lat_m": 0.1768,
+   "max_abs_lat_m": 0.2063,
+   "mean_lap_time_s": 11.42,
+   "lateral_estimate_err_m": 0.0167,
+   "offroad": 0,
+   "crashes": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.89,
+     "lap_time_s": 11.45,
+     "mean_abs_lat_m": 0.0551,
+     "p95_abs_lat_m": 0.142,
+     "max_abs_lat_m": 0.1796,
+     "steps": 229,
+     "lateral_estimate_err_m": 0.017
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.85,
+     "lap_time_s": 11.35,
+     "mean_abs_lat_m": 0.0608,
+     "p95_abs_lat_m": 0.1547,
+     "max_abs_lat_m": 0.1804,
+     "steps": 227,
+     "lateral_estimate_err_m": 0.0161
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.87,
+     "lap_time_s": 11.5,
+     "mean_abs_lat_m": 0.0744,
+     "p95_abs_lat_m": 0.1768,
+     "max_abs_lat_m": 0.2063,
+     "steps": 230,
+     "lateral_estimate_err_m": 0.0167
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.85,
+     "lap_time_s": 11.4,
+     "mean_abs_lat_m": 0.0566,
+     "p95_abs_lat_m": 0.1443,
+     "max_abs_lat_m": 0.1795,
+     "steps": 228,
+     "lateral_estimate_err_m": 0.0169
+    }
+   ]
+  }
+ }
+}

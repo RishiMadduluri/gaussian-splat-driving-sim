@@ -1,0 +1,10 @@
+__pycache__/
+runs/
+out/
+data/
+outputs/
+capture/**/*.mov
+capture/**/*.mp4
+*.npz
+.pytest_cache/
+.venv/

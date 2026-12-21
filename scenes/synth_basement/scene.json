@@ -1,0 +1,41 @@
+{
+  "name": "synth_basement",
+  "scale_preset": "rc",
+  "scale": 1.0,
+  "ground_z": 0.0,
+  "bg": [
+    0.55,
+    0.7,
+    0.9
+  ],
+  "source": "synthetic",
+  "num_gaussians": 93813,
+  "road_variant": 0,
+  "varying_width": true,
+  "T_world_from_ply": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "frames": 42,
+ "mean_slot_coverage": 1.0,
+ "steer_abs_diff_real_vs_render": 0.04065952380952381,
+ "steer_abs_err_real_vs_expert": 0.10765000000000002,
+ "steer_abs_err_render_vs_expert": 0.08560952380952382,
+ "steer_corr_real_vs_render": 0.9992965633573903,
+ "steer_corr_real_vs_expert": 0.9540638645479654,
+ "lat_est_abs_err_real_m": 0.009257142857142856,
+ "lat_est_abs_err_render_m": 0.00846190476190476
+}
