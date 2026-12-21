@@ -1,0 +1,58 @@
+{
+ "synth_loop_hq": {
+  "policy_nominal": {
+   "laps_completed": 3,
+   "episodes": 3,
+   "lap_rate_wilson95": [
+    0.438,
+    1.0
+   ],
+   "mean_progress_frac": 1.0,
+   "mean_abs_lat_m": 0.0608,
+   "p95_abs_lat_m": 0.1674,
+   "max_abs_lat_m": 0.2454,
+   "mean_lap_time_s": 11.48,
+   "lateral_estimate_err_m": 0.0346,
+   "offroad": 0,
+   "crashes": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.96,
+     "lap_time_s": 11.5,
+     "mean_abs_lat_m": 0.0576,
+     "p95_abs_lat_m": 0.1484,
+     "max_abs_lat_m": 0.24,
+     "steps": 230,
+     "lateral_estimate_err_m": 0.0339
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.94,
+     "lap_time_s": 11.5,
+     "mean_abs_lat_m": 0.0667,
+     "p95_abs_lat_m": 0.1674,
+     "max_abs_lat_m": 0.2454,
+     "steps": 230,
+     "lateral_estimate_err_m": 0.0332
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "crashed": false,
+     "progress_m": 20.91,
+     "lap_time_s": 11.45,
+     "mean_abs_lat_m": 0.058,
+     "p95_abs_lat_m": 0.1607,
+     "max_abs_lat_m": 0.2094,
+     "steps": 229,
+     "lateral_estimate_err_m": 0.0367
+    }
+   ]
+  }
+ }
+}

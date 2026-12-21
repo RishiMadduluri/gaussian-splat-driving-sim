@@ -2,7 +2,16 @@
 
 ![splatdrive demo: the splat streams in along the capture path, then the camera-only policy drives a lap](results/demo/demo_preview.gif)
 
-Full video: [results/demo/demo.mp4](results/demo/demo.mp4) (scene shown is the procedural splat stand-in, not a real capture yet).
+Full video: [results/demo/demo.mp4](results/demo/demo.mp4). What it shows, in order: the capture path and a
+point cloud streaming in along it, the points turning into Gaussian splats, the camera flying down
+into the car, then a closed-loop lap driven by the camera-only policy with MuJoCo physics (chase
+view with the rig's camera frustums, splat depth inset, bird's-eye map, the exact 96x72 pixels the
+policy sees, and its own position estimate against the truth). The scene is the procedural splat
+stand-in (high-quality version), not a real capture yet. The policy was trained on the plain
+version of this scene and drives the high-quality one zero-shot: 3/3 laps, 6.1 cm mean offset.
+
+The splat files are standard 3DGS PLYs: drop `scenes/synth_loop_hq/scene.ply` into any web splat
+viewer (for example SuperSplat) to fly around the 3D scene.
 
 **Verdict: yes, it's possible, and the core of it now runs.** A phone video → Gaussian
 splat → closed-loop simulator where a car with 3 cheap cameras learns to drive from pixels
@@ -34,8 +43,9 @@ was built and tested here on a 4-core CPU with no GPU.
 | `scripts/eval_policy.py` + `splatdrive/evaluate.py` memorisation test, harder shifts (latency, servo trim, deadband, dropped frames, dead side cameras, combined), Wilson intervals, p95/max offset, lap time | results below |
 | Corridor width that varies along the route (`Track`, `--varying-width` scene, `align_scene.py --width-from-passes / --width-csv`) | tested: recovers a 0.23-0.75 m varying width from side passes |
 | `scripts/real_frame_policy_test.py` policy steering on REAL held-out frames vs splat renders at the same poses (+ `make_fake_heldout.py`) | checked on fake phone frames |
-| `scripts/make_demo_video.py` paper-style demo video (splat streaming in with capture frustums, chase view, BEV, all cameras, policy input, live stats) | rendered: `results/demo/` |
-| `tests/` 15 pytest checks | all pass |
+| `scripts/make_demo_video.py` paper-style demo video (point cloud streaming in along the capture path, points-to-splats morph, fly-in, chase view with frustums, depth inset, BEV, all cameras, policy input, live stats, results card) | rendered: `results/demo/` |
+| `make_synthetic_scene.py --hq` same layout, better looks: sun shading, contact shadows, sky dome with clouds, crisp paint, ground to the horizon | policy drives it zero-shot, 3/3 |
+| `tests/` 14 pytest checks | all pass |
 
 ### First results (synthetic splat scene, MuJoCo car, 3 cameras at 96×72, CPU)
 DAgger: 1 expert round with steering noise + 3 learner rounds, 3,200 labelled frames, 35 min
@@ -103,7 +113,7 @@ cd camera-driving-sim
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt            # Mac/CPU; on the 2070 Super add: pip install gsplat nerfstudio
 python scripts/check_env.py                        # what your machine can do + render speed
-python -m pytest -q tests                          # 15 checks
+python -m pytest -q tests                          # 14 checks
 python scripts/make_synthetic_scene.py --out scenes/synth_loop
 python scripts/render_views.py --scene scenes/synth_loop --offsets -0.3 0 0.3 --out out/views
 python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger     # ~35 min on 4 CPU cores
