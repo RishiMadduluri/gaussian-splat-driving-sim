@@ -8,6 +8,11 @@ Gaussian splat of a real house from three cameras and its speed. No LiDAR, no ma
 **[Watch the full video](results/demo_house/demo.mp4)** (46 s). The driving is one recorded lap of a trained policy; the small
 insets are the exact images it was given.
 
+| From photos to a drive, in one shot |
+|---|
+| [![Point cloud of the house growing into splats, then the car driving](results/demo_house_stream/demo_preview.gif)](results/demo_house_stream/demo.mp4) |
+| [Watch](results/demo_house_stream/demo.mp4) (37 s). It follows 158 real photos in the order they were taken; the corner shows the photo itself. The point-by-point build-up is a visualisation: the splat was trained on all its photos at once. Same recorded lap as above. The preview is sped up. |
+
 | | |
 |---|---|
 | **36/36 laps** | camera-only policy in the house, 3 training seeds (95% interval 0.90–1.00) |
@@ -100,7 +105,7 @@ The first version, a synthetic scene with known geometry, is written up in [docs
 ## Run it
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q tests                                  # 22 checks
+python -m pytest -q tests                                  # 24 checks
 python scripts/check_route.py --scene scenes/synth_loop    # physics only, runs on a laptop
 python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger
 ```
