@@ -8,6 +8,19 @@ Gaussian splat of a real house from three cameras and its speed. No LiDAR, no ma
 **[Full video](results/demo_house/demo.mp4?raw=true)** (46 s, 37 MB download). The driving is one recorded lap of a trained policy; the small
 insets are the exact images it was given.
 
+<table>
+<tr><th>From photos to a drive, in one shot</th><th>A circuit it never trained on</th></tr>
+<tr>
+<td width="50%" valign="top"><a href="results/demo_house_stream/demo.mp4?raw=true"><img src="results/demo_house_stream/demo_preview.gif" width="100%" alt="Point cloud of the house growing into splats, then the car driving"></a><br>
+<b><a href="results/demo_house_stream/demo.mp4?raw=true">Full video</a></b> (37 s, 34 MB download). Follows 158 real photos in the order they were taken, then drives the same recorded lap as above.</td>
+<td width="50%" valign="top"><a href="results/demo_circuits/demo.mp4?raw=true"><img src="results/demo_circuits/demo_preview.gif" width="100%" alt="The car on a miniature Circuit of the Americas"></a><br>
+<b><a href="results/demo_circuits/demo.mp4?raw=true">Full video</a></b> (53 s, 32 MB download). A miniature Circuit of the Americas: real layout, generated scenery.</td>
+</tr>
+</table>
+
+These two clips are sped up; the driving in the full circuit video is in real time. The point-by-point build-up is a visualisation: the house splat was
+trained on all its photos at once.
+
 ## Main takeaways
 - **It drives the house from cameras alone.** 36 of 36 laps over three training seeds (95% interval 0.90–1.00).
 - **It handles tracks it never trained on.** 106 of 108 laps on three miniature circuits with real layouts and generated scenery (0.93–0.99).
@@ -37,13 +50,6 @@ photos ─► COLMAP poses ─► Gaussian splat ─► floor rebuilt from the p
 
 ## Results
 
-### From photos to a drive, in one shot
-[![Point cloud of the house growing into splats, then the car driving](results/demo_house_stream/demo_preview.gif)](results/demo_house_stream/demo.mp4?raw=true)
-
-[Full video](results/demo_house_stream/demo.mp4?raw=true) (37 s, 34 MB download). It follows 158 real photos in the order they were taken; the corner
-shows the photo itself. The point-by-point build-up is a visualisation: the splat was trained on all its photos at once. The lap is the same recorded one
-as in the video at the top. The preview is sped up.
-
 ### Driving in the house
 Two versions, each trained three times from different random seeds. Version 1 saw one lane in one direction. Version 2 also practised the
 other direction, with cameras tilted up to 3° and moved up to 2 cm, varying floor grip, and side cameras that sometimes went dark. Each
@@ -72,11 +78,9 @@ practice fixed both. The delay, servo and dropped-frame rows are the fair test o
 seen. The slippery floor is mostly a grip limit: from the same twelve starts the expert finishes only 8. The lap in the house videos was driven by version 1.
 
 ### Can it drive a track it has never seen?
-[![The car on a miniature Circuit of the Americas](results/demo_circuits/demo_preview.gif)](results/demo_circuits/demo.mp4?raw=true)
-
-[Full video](results/demo_circuits/demo.mp4?raw=true) (53 s, 32 MB download). One policy was trained on six miniature circuits (Silverstone, Monza, Red Bull Ring, Catalunya,
+One policy was trained on six miniature circuits (Silverstone, Monza, Red Bull Ring, Catalunya,
 Melbourne and Budapest, both directions, varied cameras and grip), then driven on three it never trained on. Three training seeds, twelve
-fixed starts each. The preview is sped up; the driving in the video is in real time.
+fixed starts each. The clip at the top shows the Circuit of the Americas.
 
 | Unseen circuit | Lap | Camera-only policy | 95% interval | Expert, which reads its true position |
 |---|---|---|---|---|
