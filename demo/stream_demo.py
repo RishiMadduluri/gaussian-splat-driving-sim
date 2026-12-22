@@ -188,8 +188,9 @@ def frame(i):
 def title(cfg):
     import compose as C
     t = cfg.get("title"); n = int(1.9 * FPS) if t else 0
+    cps, size = (max(22, len(t[0]) / .9), 92 if len(t[0]) < 30 else 76) if t else (22, 92)  # long names type faster and smaller
     for k in range(n):
-        im = Image.new("RGBA", (W, H), (*BG, 255)); m = int(k * 22 / FPS); a = float(np.clip((k - 18) / 14, 0, 1)) * min(1, (n - k) / 8); C.text(im, (W // 2, 470), t[0][:m], 92, 700, FG, a=min(1, (n - k) / 8), anchor="mm", shadow=False)
+        im = Image.new("RGBA", (W, H), (*BG, 255)); m = int(k * cps / FPS); a = float(np.clip((k - 18) / 14, 0, 1)) * min(1, (n - k) / 8); C.text(im, (W // 2, 470), t[0][:m], size, 700, FG, a=min(1, (n - k) / 8), anchor="mm", shadow=False)
         for j, s in enumerate(t[1:]): C.text(im, (W // 2, 570 + 52 * j), s, 31 - 6 * j, 450, FG if j == 0 else DIM, a=a, anchor="mm", shadow=False)
         yield np.array(im.convert("RGB"))
 

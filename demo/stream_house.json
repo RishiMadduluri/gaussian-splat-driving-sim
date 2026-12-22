@@ -30,7 +30,7 @@
   1.5
  ],
  "title": [
-  "camera-driving-sim",
+  "Gaussian Splat Driving and Training Sim",
   "a small car that drives on three cameras, trained inside a splat of a real house",
   "photos: Zip-NeRF dataset (Barron et al.), CC BY 4.0"
  ],

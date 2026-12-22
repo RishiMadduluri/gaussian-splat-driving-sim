@@ -34,7 +34,7 @@
   "stat": "both drives: 6.5° mean error, constant steering 10.4°"
  },
  "end": {
-  "title": "camera-driving-sim",
+  "title": "Gaussian Splat Driving and Training Sim",
   "rows": [
    [
     "36 / 36",
