@@ -12,3 +12,4 @@ capture/**/*.mp4
 scenes/alameda/*.ply
 scenes/pioneer/*.ply
 scenes/alameda_reversed/*.ply
+results/demo/.frames/

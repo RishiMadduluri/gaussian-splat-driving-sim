@@ -5,13 +5,18 @@ The real-house and real-robot results are in the [main README](../README.md).
 
 ![synthetic demo](../results/demo/demo_preview.gif)
 
-Video: [results/demo/demo.mp4](../results/demo/demo.mp4). What it shows, in order: the capture path and a
-point cloud streaming in along it, the points turning into Gaussian splats, the camera flying down
-into the car, then a closed-loop lap driven by the camera-only policy with MuJoCo physics (chase
-view with the rig's camera frustums, splat depth inset, bird's-eye map, the exact 96x72 pixels the
-policy sees, and its own position estimate against the truth). The scene is the procedural splat
-stand-in (high-quality version), not a real capture yet. The policy was trained on the plain
-version of this scene and drives the high-quality one zero-shot: 3/3 laps, 6.1 cm mean offset.
+Video: [results/demo/demo.mp4](../results/demo/demo.mp4), styled like streaming-reconstruction
+project videos (one full-frame 3D view on charcoal, a top-down map and the live camera as insets).
+In order: a follow camera rides behind the capture camera while the scene appears as a point cloud,
+as that camera first sees it (a visualisation; the simulator always has the whole scene); the points
+grow into Gaussian splats as the view pulls back; the camera drops in behind the car; then the
+camera-only policy drives a closed-loop lap with MuJoCo physics (teal = driven path, the front-camera
+inset is exactly what is rendered for the policy). The scene is the procedural splat stand-in
+(high-quality version). The policy was trained on the plain version of this scene and drives the
+high-quality one zero-shot: 3/3 laps, 6.1 cm mean offset. The older dashboard-style video (chase
+view, depth, bird's-eye map, all three cameras, live stats) comes from `scripts/make_demo_dashboard.py`.
+`scripts/make_demo_video.py` takes any scene folder with `capture_cams.npy`, so it can render the
+house scene the same way; `--frames-dir` lets an interrupted render resume.
 
 The splat files are standard 3DGS PLYs: drop `scenes/synth_loop_hq/scene.ply` into any web splat
 viewer (for example SuperSplat) to fly around the 3D scene.
@@ -46,7 +51,8 @@ was built and tested here on a 4-core CPU with no GPU.
 | `scripts/eval_policy.py` + `splatdrive/evaluate.py` memorisation test, harder shifts (latency, servo trim, deadband, dropped frames, dead side cameras, combined), Wilson intervals, p95/max offset, lap time | results below |
 | Corridor width that varies along the route (`Track`, `--varying-width` scene, `align_scene.py --width-from-passes / --width-csv`) | tested: recovers a 0.23-0.75 m varying width from side passes |
 | `scripts/real_frame_policy_test.py` policy steering on REAL held-out frames vs splat renders at the same poses (+ `make_fake_heldout.py`) | checked on fake phone frames |
-| `scripts/make_demo_video.py` paper-style demo video (point cloud streaming in along the capture path, points-to-splats morph, fly-in, chase view with frustums, depth inset, BEV, all cameras, policy input, live stats, results card) | rendered: `results/demo/` |
+| `scripts/make_demo_video.py` streaming-reconstruction-style demo (point cloud streaming in behind the capture camera, points-to-splats morph, fly-in, follow-cam lap with map and live-camera insets, results card); `--preview` renders stills in a minute | rendered: `results/demo/` |
+| `scripts/make_demo_dashboard.py` dashboard-style demo (chase view with frustums, depth inset, BEV, all cameras, policy input, live stats) | runs |
 | `make_synthetic_scene.py --hq` same layout, better looks: sun shading, contact shadows, sky dome with clouds, crisp paint, ground to the horizon | policy drives it zero-shot, 3/3 |
 | `tests/` 14 pytest checks | all pass |
 
@@ -121,7 +127,7 @@ python scripts/make_synthetic_scene.py --out scenes/synth_loop
 python scripts/render_views.py --scene scenes/synth_loop --offsets -0.3 0 0.3 --out out/views
 python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger     # ~35 min on 4 CPU cores
 python scripts/eval_policy.py --run runs/dagger --scene scenes/synth_variant1 scenes/synth_variant3 --expert
-python scripts/make_demo_video.py --run runs/dagger --scene scenes/synth_loop --out results/demo/demo.mp4
+python scripts/make_demo_video.py --run runs/dagger --scene scenes/synth_loop_hq --out results/demo/demo.mp4
 ```
 
 ## Your own scene (weekend 1)
