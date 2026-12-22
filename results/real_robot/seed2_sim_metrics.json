@@ -1,0 +1,978 @@
+{
+ "args": {
+  "scene": "scenes/pioneer",
+  "rig": "scenes/pioneer/rig.json",
+  "res": "128x96",
+  "iters": 6,
+  "episodes": 12,
+  "steps": 300,
+  "epochs": 8,
+  "expert_noise": 0.1,
+  "eval_episodes": 10,
+  "shift_episodes": 4,
+  "dynamics": "mujoco",
+  "friction": 1.0,
+  "backend": "auto",
+  "device": "cuda",
+  "threads": 0,
+  "seed": 2,
+  "aug": "camera",
+  "out": "/vol/runs/robot_s2"
+ },
+ "rounds": [
+  {
+   "iter": 0,
+   "beta": 1.0,
+   "dataset": 1399,
+   "loss": 0.1948,
+   "rollouts": [
+    {
+     "steps": 138,
+     "progress": 6.53,
+     "offroad": false
+    },
+    {
+     "steps": 134,
+     "progress": 6.52,
+     "offroad": false
+    },
+    {
+     "steps": 43,
+     "progress": 2.11,
+     "offroad": false
+    },
+    {
+     "steps": 146,
+     "progress": 7.29,
+     "offroad": false
+    },
+    {
+     "steps": 149,
+     "progress": 7.08,
+     "offroad": false
+    },
+    {
+     "steps": 148,
+     "progress": 6.79,
+     "offroad": false
+    },
+    {
+     "steps": 66,
+     "progress": 3.26,
+     "offroad": false
+    },
+    {
+     "steps": 174,
+     "progress": 8.18,
+     "offroad": false
+    },
+    {
+     "steps": 102,
+     "progress": 4.56,
+     "offroad": false
+    },
+    {
+     "steps": 128,
+     "progress": 6.13,
+     "offroad": false
+    },
+    {
+     "steps": 78,
+     "progress": 3.94,
+     "offroad": false
+    },
+    {
+     "steps": 93,
+     "progress": 4.66,
+     "offroad": false
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "iter": 1,
+   "beta": 0.5,
+   "dataset": 2432,
+   "loss": 0.0804,
+   "rollouts": [
+    {
+     "steps": 133,
+     "progress": 6.31,
+     "offroad": false
+    },
+    {
+     "steps": 41,
+     "progress": 1.65,
+     "offroad": true
+    },
+    {
+     "steps": 56,
+     "progress": 2.28,
+     "offroad": true
+    },
+    {
+     "steps": 22,
+     "progress": 0.49,
+     "offroad": true
+    },
+    {
+     "steps": 50,
+     "progress": 2.34,
+     "offroad": false
+    },
+    {
+     "steps": 66,
+     "progress": 3.1,
+     "offroad": true
+    },
+    {
+     "steps": 83,
+     "progress": 3.81,
+     "offroad": false
+    },
+    {
+     "steps": 115,
+     "progress": 5.56,
+     "offroad": false
+    },
+    {
+     "steps": 77,
+     "progress": 2.49,
+     "offroad": true
+    },
+    {
+     "steps": 157,
+     "progress": 6.81,
+     "offroad": true
+    },
+    {
+     "steps": 114,
+     "progress": 5.27,
+     "offroad": false
+    },
+    {
+     "steps": 119,
+     "progress": 5.46,
+     "offroad": true
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "iter": 2,
+   "beta": 0.25,
+   "dataset": 3523,
+   "loss": 0.0775,
+   "rollouts": [
+    {
+     "steps": 42,
+     "progress": 2.16,
+     "offroad": false
+    },
+    {
+     "steps": 88,
+     "progress": 4.26,
+     "offroad": false
+    },
+    {
+     "steps": 157,
+     "progress": 7.3,
+     "offroad": false
+    },
+    {
+     "steps": 9,
+     "progress": 0.28,
+     "offroad": true
+    },
+    {
+     "steps": 130,
+     "progress": 6.56,
+     "offroad": false
+    },
+    {
+     "steps": 62,
+     "progress": 3.11,
+     "offroad": false
+    },
+    {
+     "steps": 139,
+     "progress": 6.62,
+     "offroad": false
+    },
+    {
+     "steps": 29,
+     "progress": 0.91,
+     "offroad": true
+    },
+    {
+     "steps": 73,
+     "progress": 3.55,
+     "offroad": false
+    },
+    {
+     "steps": 149,
+     "progress": 6.99,
+     "offroad": false
+    },
+    {
+     "steps": 81,
+     "progress": 3.8,
+     "offroad": false
+    },
+    {
+     "steps": 132,
+     "progress": 6.51,
+     "offroad": false
+    }
+   ],
+   "minutes": 0.7
+  },
+  {
+   "iter": 3,
+   "beta": 0.125,
+   "dataset": 4488,
+   "loss": 0.0528,
+   "rollouts": [
+    {
+     "steps": 16,
+     "progress": 0.49,
+     "offroad": true
+    },
+    {
+     "steps": 158,
+     "progress": 7.83,
+     "offroad": false
+    },
+    {
+     "steps": 60,
+     "progress": 2.84,
+     "offroad": false
+    },
+    {
+     "steps": 49,
+     "progress": 2.23,
+     "offroad": false
+    },
+    {
+     "steps": 126,
+     "progress": 6.26,
+     "offroad": false
+    },
+    {
+     "steps": 143,
+     "progress": 7.08,
+     "offroad": false
+    },
+    {
+     "steps": 44,
+     "progress": 1.97,
+     "offroad": false
+    },
+    {
+     "steps": 40,
+     "progress": 1.7,
+     "offroad": false
+    },
+    {
+     "steps": 165,
+     "progress": 8.32,
+     "offroad": false
+    },
+    {
+     "steps": 47,
+     "progress": 2.24,
+     "offroad": false
+    },
+    {
+     "steps": 67,
+     "progress": 3.2,
+     "offroad": false
+    },
+    {
+     "steps": 50,
+     "progress": 1.98,
+     "offroad": false
+    }
+   ],
+   "minutes": 0.9
+  },
+  {
+   "iter": 4,
+   "beta": 0.0625,
+   "dataset": 5777,
+   "loss": 0.0341,
+   "rollouts": [
+    {
+     "steps": 155,
+     "progress": 7.49,
+     "offroad": false
+    },
+    {
+     "steps": 173,
+     "progress": 8.21,
+     "offroad": false
+    },
+    {
+     "steps": 125,
+     "progress": 6.09,
+     "offroad": false
+    },
+    {
+     "steps": 5,
+     "progress": 0.1,
+     "offroad": true
+    },
+    {
+     "steps": 84,
+     "progress": 4.09,
+     "offroad": false
+    },
+    {
+     "steps": 60,
+     "progress": 2.9,
+     "offroad": false
+    },
+    {
+     "steps": 143,
+     "progress": 7.16,
+     "offroad": false
+    },
+    {
+     "steps": 153,
+     "progress": 7.61,
+     "offroad": false
+    },
+    {
+     "steps": 163,
+     "progress": 8.1,
+     "offroad": false
+    },
+    {
+     "steps": 117,
+     "progress": 5.79,
+     "offroad": false
+    },
+    {
+     "steps": 41,
+     "progress": 1.77,
+     "offroad": false
+    },
+    {
+     "steps": 70,
+     "progress": 3.45,
+     "offroad": false
+    }
+   ],
+   "minutes": 1.3
+  },
+  {
+   "iter": 5,
+   "beta": 0.03125,
+   "dataset": 7079,
+   "loss": 0.0257,
+   "rollouts": [
+    {
+     "steps": 138,
+     "progress": 6.65,
+     "offroad": false
+    },
+    {
+     "steps": 103,
+     "progress": 5.09,
+     "offroad": false
+    },
+    {
+     "steps": 132,
+     "progress": 6.52,
+     "offroad": false
+    },
+    {
+     "steps": 132,
+     "progress": 6.49,
+     "offroad": false
+    },
+    {
+     "steps": 115,
+     "progress": 5.68,
+     "offroad": false
+    },
+    {
+     "steps": 12,
+     "progress": 0.22,
+     "offroad": true
+    },
+    {
+     "steps": 161,
+     "progress": 7.98,
+     "offroad": false
+    },
+    {
+     "steps": 83,
+     "progress": 3.92,
+     "offroad": false
+    },
+    {
+     "steps": 39,
+     "progress": 1.93,
+     "offroad": false
+    },
+    {
+     "steps": 163,
+     "progress": 7.89,
+     "offroad": false
+    },
+    {
+     "steps": 92,
+     "progress": 4.42,
+     "offroad": false
+    },
+    {
+     "steps": 132,
+     "progress": 6.23,
+     "offroad": false
+    }
+   ],
+   "minutes": 1.6
+  },
+  {
+   "iter": 6,
+   "beta": 0.015625,
+   "dataset": 8369,
+   "loss": 0.0163,
+   "rollouts": [
+    {
+     "steps": 58,
+     "progress": 2.79,
+     "offroad": false
+    },
+    {
+     "steps": 105,
+     "progress": 5.19,
+     "offroad": false
+    },
+    {
+     "steps": 151,
+     "progress": 7.07,
+     "offroad": false
+    },
+    {
+     "steps": 73,
+     "progress": 3.69,
+     "offroad": false
+    },
+    {
+     "steps": 142,
+     "progress": 6.93,
+     "offroad": false
+    },
+    {
+     "steps": 118,
+     "progress": 5.69,
+     "offroad": false
+    },
+    {
+     "steps": 130,
+     "progress": 6.2,
+     "offroad": false
+    },
+    {
+     "steps": 143,
+     "progress": 6.81,
+     "offroad": false
+    },
+    {
+     "steps": 169,
+     "progress": 8.32,
+     "offroad": false
+    },
+    {
+     "steps": 95,
+     "progress": 4.72,
+     "offroad": false
+    },
+    {
+     "steps": 43,
+     "progress": 2.12,
+     "offroad": false
+    },
+    {
+     "steps": 63,
+     "progress": 3.11,
+     "offroad": false
+    }
+   ],
+   "minutes": 1.9
+  }
+ ],
+ "eval": {
+  "expert_nominal": {
+   "laps_completed": 10,
+   "episodes": 10,
+   "mean_progress_frac": 0.546,
+   "mean_abs_lat_m": 0.0555,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.61,
+     "mean_abs_lat_m": 0.0347,
+     "max_abs_lat_m": 0.0889,
+     "steps": 174,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 7.75,
+     "mean_abs_lat_m": 0.063,
+     "max_abs_lat_m": 0.1944,
+     "steps": 161,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.88,
+     "mean_abs_lat_m": 0.0514,
+     "max_abs_lat_m": 0.1557,
+     "steps": 138,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.02,
+     "mean_abs_lat_m": 0.0362,
+     "max_abs_lat_m": 0.0889,
+     "steps": 122,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 5.14,
+     "mean_abs_lat_m": 0.0586,
+     "max_abs_lat_m": 0.1773,
+     "steps": 106,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.29,
+     "mean_abs_lat_m": 0.0615,
+     "max_abs_lat_m": 0.1564,
+     "steps": 85,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 3.41,
+     "mean_abs_lat_m": 0.0314,
+     "max_abs_lat_m": 0.0549,
+     "steps": 69,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.56,
+     "mean_abs_lat_m": 0.0824,
+     "max_abs_lat_m": 0.1747,
+     "steps": 52,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 1.7,
+     "mean_abs_lat_m": 0.1094,
+     "max_abs_lat_m": 0.1814,
+     "steps": 38,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 0.83,
+     "mean_abs_lat_m": 0.0263,
+     "max_abs_lat_m": 0.0427,
+     "steps": 19,
+     "lateral_estimate_err_m": null
+    }
+   ]
+  },
+  "policy_nominal": {
+   "laps_completed": 10,
+   "episodes": 10,
+   "mean_progress_frac": 0.547,
+   "mean_abs_lat_m": 0.0603,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.61,
+     "mean_abs_lat_m": 0.0443,
+     "max_abs_lat_m": 0.103,
+     "steps": 176,
+     "lateral_estimate_err_m": 0.027
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 7.75,
+     "mean_abs_lat_m": 0.0751,
+     "max_abs_lat_m": 0.1924,
+     "steps": 163,
+     "lateral_estimate_err_m": 0.0211
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.88,
+     "mean_abs_lat_m": 0.0585,
+     "max_abs_lat_m": 0.157,
+     "steps": 139,
+     "lateral_estimate_err_m": 0.0259
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.02,
+     "mean_abs_lat_m": 0.0425,
+     "max_abs_lat_m": 0.0993,
+     "steps": 123,
+     "lateral_estimate_err_m": 0.0228
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 5.15,
+     "mean_abs_lat_m": 0.0665,
+     "max_abs_lat_m": 0.178,
+     "steps": 107,
+     "lateral_estimate_err_m": 0.0357
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.29,
+     "mean_abs_lat_m": 0.0657,
+     "max_abs_lat_m": 0.158,
+     "steps": 85,
+     "lateral_estimate_err_m": 0.0259
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 3.44,
+     "mean_abs_lat_m": 0.0352,
+     "max_abs_lat_m": 0.0611,
+     "steps": 70,
+     "lateral_estimate_err_m": 0.0232
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.56,
+     "mean_abs_lat_m": 0.0824,
+     "max_abs_lat_m": 0.1728,
+     "steps": 52,
+     "lateral_estimate_err_m": 0.0282
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 1.69,
+     "mean_abs_lat_m": 0.1017,
+     "max_abs_lat_m": 0.1801,
+     "steps": 38,
+     "lateral_estimate_err_m": 0.0612
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 0.82,
+     "mean_abs_lat_m": 0.0311,
+     "max_abs_lat_m": 0.0496,
+     "steps": 19,
+     "lateral_estimate_err_m": 0.0208
+    }
+   ]
+  },
+  "policy_dark_0.6": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "mean_progress_frac": 0.621,
+   "mean_abs_lat_m": 0.055,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.59,
+     "mean_abs_lat_m": 0.0442,
+     "max_abs_lat_m": 0.0996,
+     "steps": 175,
+     "lateral_estimate_err_m": 0.0249
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.46,
+     "mean_abs_lat_m": 0.0901,
+     "max_abs_lat_m": 0.2445,
+     "steps": 136,
+     "lateral_estimate_err_m": 0.0369
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.29,
+     "mean_abs_lat_m": 0.0671,
+     "max_abs_lat_m": 0.1578,
+     "steps": 85,
+     "lateral_estimate_err_m": 0.0219
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.12,
+     "mean_abs_lat_m": 0.0186,
+     "max_abs_lat_m": 0.0395,
+     "steps": 43,
+     "lateral_estimate_err_m": 0.0227
+    }
+   ]
+  },
+  "policy_bright_1.4": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "mean_progress_frac": 0.622,
+   "mean_abs_lat_m": 0.0551,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.61,
+     "mean_abs_lat_m": 0.054,
+     "max_abs_lat_m": 0.1016,
+     "steps": 178,
+     "lateral_estimate_err_m": 0.0338
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.45,
+     "mean_abs_lat_m": 0.09,
+     "max_abs_lat_m": 0.2409,
+     "steps": 136,
+     "lateral_estimate_err_m": 0.0324
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.28,
+     "mean_abs_lat_m": 0.068,
+     "max_abs_lat_m": 0.1585,
+     "steps": 85,
+     "lateral_estimate_err_m": 0.0311
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.14,
+     "mean_abs_lat_m": 0.0085,
+     "max_abs_lat_m": 0.0193,
+     "steps": 44,
+     "lateral_estimate_err_m": 0.0314
+    }
+   ]
+  },
+  "policy_cam_pitch_+4deg": {
+   "laps_completed": 0,
+   "episodes": 4,
+   "mean_progress_frac": 0.36,
+   "mean_abs_lat_m": 0.1522,
+   "offroad": 4,
+   "episodes_detail": [
+    {
+     "lap": false,
+     "offroad": true,
+     "progress_m": 4.49,
+     "mean_abs_lat_m": 0.1038,
+     "max_abs_lat_m": 0.5052,
+     "steps": 87,
+     "lateral_estimate_err_m": 0.123
+    },
+    {
+     "lap": false,
+     "offroad": true,
+     "progress_m": 2.3,
+     "mean_abs_lat_m": 0.2063,
+     "max_abs_lat_m": 0.5206,
+     "steps": 54,
+     "lateral_estimate_err_m": 0.1785
+    },
+    {
+     "lap": false,
+     "offroad": true,
+     "progress_m": 3.85,
+     "mean_abs_lat_m": 0.1408,
+     "max_abs_lat_m": 0.5241,
+     "steps": 83,
+     "lateral_estimate_err_m": 0.1466
+    },
+    {
+     "lap": false,
+     "offroad": true,
+     "progress_m": 1.8,
+     "mean_abs_lat_m": 0.1578,
+     "max_abs_lat_m": 0.517,
+     "steps": 44,
+     "lateral_estimate_err_m": 0.1758
+    }
+   ]
+  },
+  "policy_cam_height_+2cm": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "mean_progress_frac": 0.621,
+   "mean_abs_lat_m": 0.0539,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.6,
+     "mean_abs_lat_m": 0.0432,
+     "max_abs_lat_m": 0.0923,
+     "steps": 175,
+     "lateral_estimate_err_m": 0.0376
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.45,
+     "mean_abs_lat_m": 0.0875,
+     "max_abs_lat_m": 0.2291,
+     "steps": 135,
+     "lateral_estimate_err_m": 0.0433
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.28,
+     "mean_abs_lat_m": 0.0667,
+     "max_abs_lat_m": 0.1584,
+     "steps": 85,
+     "lateral_estimate_err_m": 0.0351
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.14,
+     "mean_abs_lat_m": 0.0182,
+     "max_abs_lat_m": 0.0384,
+     "steps": 44,
+     "lateral_estimate_err_m": 0.0253
+    }
+   ]
+  },
+  "expert_slippery_floor_0.35": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "mean_progress_frac": 0.619,
+   "mean_abs_lat_m": 0.0615,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.59,
+     "mean_abs_lat_m": 0.0358,
+     "max_abs_lat_m": 0.0919,
+     "steps": 175,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.43,
+     "mean_abs_lat_m": 0.1339,
+     "max_abs_lat_m": 0.4511,
+     "steps": 140,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.27,
+     "mean_abs_lat_m": 0.0643,
+     "max_abs_lat_m": 0.1564,
+     "steps": 86,
+     "lateral_estimate_err_m": null
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.11,
+     "mean_abs_lat_m": 0.0121,
+     "max_abs_lat_m": 0.0226,
+     "steps": 44,
+     "lateral_estimate_err_m": null
+    }
+   ]
+  },
+  "policy_slippery_floor_0.35": {
+   "laps_completed": 4,
+   "episodes": 4,
+   "mean_progress_frac": 0.622,
+   "mean_abs_lat_m": 0.0653,
+   "offroad": 0,
+   "episodes_detail": [
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 8.62,
+     "mean_abs_lat_m": 0.0437,
+     "max_abs_lat_m": 0.1069,
+     "steps": 178,
+     "lateral_estimate_err_m": 0.0268
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 6.47,
+     "mean_abs_lat_m": 0.1383,
+     "max_abs_lat_m": 0.4275,
+     "steps": 142,
+     "lateral_estimate_err_m": 0.0782
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 4.28,
+     "mean_abs_lat_m": 0.0676,
+     "max_abs_lat_m": 0.1582,
+     "steps": 86,
+     "lateral_estimate_err_m": 0.0251
+    },
+    {
+     "lap": true,
+     "offroad": false,
+     "progress_m": 2.11,
+     "mean_abs_lat_m": 0.0114,
+     "max_abs_lat_m": 0.0259,
+     "steps": 44,
+     "lateral_estimate_err_m": 0.0237
+    }
+   ]
+  }
+ },
+ "minutes_total": 2.7
+}

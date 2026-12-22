@@ -1,0 +1,25 @@
+{
+ "frames": 86,
+ "mean_slot_coverage": 0.9933953488372091,
+ "steer_abs_diff_real_vs_render": 0.12455465116279066,
+ "steer_abs_err_real_vs_expert": 0.18523372093023255,
+ "steer_abs_err_render_vs_expert": 0.17382558139534884,
+ "steer_corr_real_vs_render": 0.8943292998467548,
+ "steer_corr_real_vs_expert": 0.8595645873749276,
+ "lat_est_abs_err_real_m": 0.15288488372093023,
+ "lat_est_abs_err_render_m": 0.15276279069767437,
+ "baseline_constant_steer_abs_err": 0.31676395348837205,
+ "baseline_centre_lat_abs_err_m": 0.22258837209302323,
+ "ci95_real_vs_expert": [
+  0.05470239201569135,
+  0.3157650498447737
+ ],
+ "ci95_real_vs_render": [
+  0.07976244911598261,
+  0.1693468532095987
+ ],
+ "ci95_gain_over_constant": [
+  -0.2868399367542487,
+  0.5499004018705278
+ ]
+}

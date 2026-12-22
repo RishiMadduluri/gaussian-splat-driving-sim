@@ -1,0 +1,54 @@
+{
+ "frames": 86,
+ "note": "degrees of steering; max 25; open loop, one held-out drive; per-seed 95% intervals use block means",
+ "real_vs_expert": [
+  4.63,
+  4.26,
+  5.15
+ ],
+ "render_vs_expert": [
+  4.35,
+  3.53,
+  5.49
+ ],
+ "real_vs_render": [
+  3.11,
+  2.53,
+  3.37
+ ],
+ "constant_steering": [
+  7.92,
+  7.92,
+  7.92
+ ],
+ "corr_real_vs_expert": [
+  0.86,
+  0.87,
+  0.82
+ ],
+ "corr_real_vs_render": [
+  0.89,
+  0.93,
+  0.92
+ ],
+ "ci95_gain_over_constant": [
+  [
+   -7.2,
+   13.7
+  ],
+  [
+   -6.1,
+   13.4
+  ],
+  [
+   -11.3,
+   16.8
+  ]
+ ],
+ "splat": {
+  "steps": 30000,
+  "interpolation_psnr": 26.62,
+  "unseen_drives_psnr": 20.85,
+  "unseen_frames": 429
+ }
+}

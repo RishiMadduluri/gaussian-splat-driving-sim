@@ -3,12 +3,16 @@ torch>=2.3
 numpy
 gymnasium
 mujoco          # car physics + collisions (the default dynamics)
+scipy
 plyfile
 imageio
 imageio-ffmpeg
 pillow
 matplotlib
 pytest
+# demo video compositing (demo/compose.py)
+opencv-python-headless
+OpenEXR
 # CUDA machines only (2070 Super, HPC3, cloud): fast rasteriser and the reconstruction pipeline
 # gsplat          (needs PyTorch 2.7+ for gsplat 1.6)
 # nerfstudio      (ns-process-data / ns-train splatfacto / ns-export); also needs COLMAP + ffmpeg on PATH
