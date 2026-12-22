@@ -35,29 +35,31 @@ photos ─► COLMAP poses ─► Gaussian splat ─► floor rebuilt from the p
 ## Results
 
 ### Driving in the house
-Three policies, trained from different random seeds, 20,000 frames each. Training images had mild
-brightness, colour and blur changes; every other condition below the policy row was new to it. Each seed drives from the same twelve
-fixed starts (six for the reversed lane), some off-centre and turned on purpose; a lap is 17.7 m.
+Two versions, each trained three times from different random seeds. Version 1 saw one lane in one direction. Version 2 also practised the
+other direction, with cameras tilted up to 3° and moved up to 2 cm, varying floor grip, and side cameras that sometimes went dark. Each
+seed drives from the same twelve fixed starts (six for the reversed lane), some off-centre and turned on purpose; a lap is 17.7 m.
 
-| Condition | Laps | 95% interval | Mean distance from lane centre, per seed |
-|---|---|---|---|
-| Expert, which reads its true position | 36/36 | 0.90–1.00 | 2.3–2.3 cm |
-| **Camera-only policy** | 36/36 | 0.90–1.00 | 2.2–2.4 cm |
-| Light at 60% | 36/36 | 0.90–1.00 | 2.1–2.3 cm |
-| Light at 140% | 36/36 | 0.90–1.00 | 2.1–2.2 cm |
-| 20% of camera frames dropped | 35/36 | 0.86–1.00 | 2.2–2.4 cm |
-| 100 ms camera delay | 34/36 | 0.82–0.98 | 1.9–3.1 cm |
-| Cameras 2 cm higher | 34/36 | 0.82–0.98 | 3.1–4.4 cm |
-| Servo off centre by 1.25° | 32/36 | 0.75–0.96 | 2.4–2.7 cm |
-| Delay + off-centre servo + 60% light + dropped frames | 34/36 | 0.82–0.98 | 2.3–2.7 cm |
-| Slippery floor (friction 0.35) | 27/36 | 0.59–0.86 | 4.6–5.6 cm |
-| Cameras tilted by 4° | 20/36 | 0.40–0.70 | 3.4–4.9 cm |
-| **Both side cameras dead** | 0/36 | 0.00–0.10 | 10.0–10.9 cm |
-| **Same lane, driven the other way** | 0/18 | 0.00–0.18 | 10.4–11.3 cm |
+| Condition | Version 1 | Version 2 | 95% interval, version 2 | Did version 2 practise it? |
+|---|---|---|---|---|
+| Expert, which reads its true position | 36/36 | 36/36 | 0.90–1.00 |  |
+| **Camera-only policy** | 36/36 | 36/36 | 0.90–1.00 |  |
+| Light at 60% | 36/36 | 35/36 | 0.86–1.00 | mild |
+| Light at 140% | 36/36 | 36/36 | 0.90–1.00 | mild |
+| 20% of camera frames dropped | 35/36 | 36/36 | 0.90–1.00 | no |
+| 100 ms camera delay | 34/36 | 35/36 | 0.86–1.00 | no |
+| Servo off centre by 1.25° | 32/36 | 36/36 | 0.90–1.00 | no |
+| Delay + off-centre servo + 60% light + dropped frames | 34/36 | 35/36 | 0.86–1.00 | no |
+| Cameras 2 cm higher | 34/36 | 36/36 | 0.90–1.00 | yes |
+| Cameras tilted by 4° | 20/36 | 36/36 | 0.90–1.00 | up to 3° |
+| Both side cameras dead | 0/36 | 36/36 | 0.90–1.00 | yes |
+| Same lane, driven the other way | 0/18 | 18/18 | 0.82–1.00 | yes |
+| Slippery floor (friction 0.35) | 27/36 | 26/36 | 0.56–0.84 | down to 0.4 |
 
-It holds the expert's line and shrugs off light, delay and dropped frames. It breaks when the cameras tilt, and it fails completely
-without its side cameras or in the other direction, where the expert still finishes 18/18. **So this policy learned one route by
-sight; it did not learn to drive in general.**
+Version 1 had memorised one route by sight: it failed every lap in the other direction and every lap without side cameras. Varied
+practice fixed both. The delay, servo and dropped-frame rows are the fair test of robustness, because neither version ever practised them.
+
+**Still true:** both directions were practised, so this shows it can learn more than one route, not that it can drive a house it has never
+seen. The slippery floor is mostly a grip limit: from the same twelve starts the expert finishes only 8. The video's lap was driven by version 1.
 
 ### Does the steering carry over to a real camera?
 A splat was built from one drive of a real robot (TUM RGB-D, `freiburg2_pioneer_slam`). Policies were trained only on its renders
@@ -89,7 +91,7 @@ scored. With it, the drivable scene has 4.2 M splats.
 The first version, a synthetic scene with known geometry, is written up in [docs/SYNTHETIC_RESULTS.md](docs/SYNTHETIC_RESULTS.md).
 
 ## Limits
-- The policies learned these particular places. Driving the same lane backwards fails every time (0/18).
+- The house policies learned this one house. Version 1 failed the same lane backwards every time (0/18); version 2 drives it only because it practised it (18/18).
 - **The house footage is public, not mine**: Zip-NeRF's `alameda` capture. The size of the house is an estimate (1.44 m per
   COLMAP unit) from standard counter, table and door heights.
 - The car in the video is a 3D model lit by the splat; the physics car is a 26 cm wheelbase MuJoCo model. No real car has driven yet.
