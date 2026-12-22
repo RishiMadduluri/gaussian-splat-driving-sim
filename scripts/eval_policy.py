@@ -24,6 +24,7 @@ from splatdrive import Rig, Scene
 from splatdrive.env import SplatDriveEnv
 from splatdrive.evaluate import run_eval
 from splatdrive.policy import DrivingPolicy
+from splatdrive.vehicle import VehicleParams
 
 SHIFTS = {
     "nominal": ({}, {}),
@@ -88,7 +89,7 @@ def main():
         runs = ([("expert", "nominal")] if a.expert else []) + [("policy", s) for s in a.shifts]
         for ctrl, shift in runs:
             envkw, wrap = SHIFTS["nominal" if shift == "front_only" else shift]
-            env = SplatDriveEnv(sc, rig, backend=a.backend, device=dev, dynamics=a.dynamics, max_steps=600, **envkw)
+            env = SplatDriveEnv(sc, rig, backend=a.backend, device=dev, dynamics=a.dynamics, max_steps=max(600, int(sc.track.length / (0.5 * VehicleParams.for_scene(sc.meta).max_speed * 0.05))), **envkw)
             p = FrontOnly(pol) if shift == "front_only" else pol
             frames = [] if a.video else None
             summ, tj = run_eval(env, ctrl, a.episodes, policy=p, device=dev, video_frames=frames, **wrap)

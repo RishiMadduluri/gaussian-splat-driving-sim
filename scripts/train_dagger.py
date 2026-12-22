@@ -46,6 +46,8 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--aug", default="light", choices=["light", "camera"],
                 help="camera: also vary gamma, colour balance, sharpness, noise and hidden patches, for transfer to real cameras")
 ap.add_argument("--also", nargs="*", default=[], help="more routes through the same splat (scene folders); training episodes take turns")
+ap.add_argument("--also-scenes", nargs="*", default=[], help="more places, each with its own splat; training episodes take turns")
+ap.add_argument("--both-ways", action="store_true", help="also train on every route driven the other way")
 ap.add_argument("--randomize", action="store_true",
                 help="each episode gets its own camera tilt (+-3 deg), camera height (+-2 cm) and floor grip (0.4-1), and 10%% of training images lose the side cameras")
 ap.add_argument("--out", default="runs/dagger")
@@ -75,6 +77,15 @@ envs = [env]
 for d in a.also:
     main_scene, scene = scene, Scene(scene.g, Track.load(os.path.join(d, "track.json")), json.load(open(os.path.join(d, "scene.json"))))
     envs.append(make_env(max_steps=a.steps, start_lat_std=0.35 * hw, start_yaw_std_deg=12, offroad_margin=0.3 * hw)); scene = main_scene
+for d in a.also_scenes:
+    main_scene, scene = scene, Scene.load(d, dev)
+    envs.append(make_env(max_steps=a.steps, start_lat_std=0.35 * hw, start_yaw_std_deg=12, offroad_margin=0.3 * hw)); scene = main_scene
+if a.both_ways:
+    for e in list(envs):
+        main_scene, src = scene, e.scene; tr = src.track; scene = Scene(src.g, Track(tr.xy[::-1], tr.hw_v[::-1], tr.closed), src.meta)
+        scene._hfield = getattr(src, "_hfield", None)      # same obstacles, no need to rebuild them
+        if scene._hfield is None: del scene._hfield
+        envs.append(make_env(max_steps=a.steps, start_lat_std=0.35 * hw, start_yaw_std_deg=12, offroad_margin=0.3 * hw)); scene = main_scene
 experts = [PurePursuitExpert(e) for e in envs]
 policy = DrivingPolicy(len(rig.cams)).to(dev)
 opt = torch.optim.AdamW(policy.parameters(), lr=1e-3, weight_decay=1e-4)
@@ -82,11 +93,14 @@ D = {"img": [], "speed": [], "act": [], "aux": []}
 log = {"args": vars(a), "rounds": []}
 
 
+turn = [0]
+
+
 def collect(beta: float, noise: float, n_eps: int):
     """Roll out; execute expert w.p. beta (plus noise), else the learner. Label with the expert."""
     stats = []
     for ep in range(n_eps):
-        env, expert = envs[ep % len(envs)], experts[ep % len(envs)]
+        k = (ep + turn[0]) % len(envs); env, expert = envs[k], experts[k]
         if a.randomize:
             env.perturb = {"dpitch_deg": float(rng.uniform(-3, 3)), "dz": float(rng.uniform(-0.02, 0.02))}
             if hasattr(env.car, "model"): env.car.model.geom_friction[:, 0] = rng.uniform(0.4, 1.0)
@@ -108,7 +122,8 @@ def collect(beta: float, noise: float, n_eps: int):
             obs, r, term, trunc, info = env.step(act)
             if term or trunc:
                 break
-        stats.append(dict(steps=t + 1, progress=round(info["progress"], 2), offroad=bool(info.get("offroad"))))
+        if ep == n_eps - 1: turn[0] += n_eps        # carry on with the next place in the next round
+        stats.append(dict(place=k, steps=t + 1, progress=round(info["progress"], 2), offroad=bool(info.get("offroad"))))
     return stats
 
 
@@ -143,7 +158,7 @@ def train(epochs: int):
 
 
 def run_eval(controller: str, n_eps: int, video: str | None = None, **envkw):
-    ev = make_env(max_steps=600, **envkw)
+    ev = make_env(max_steps=max(600, int(scene.track.length / (0.5 * env.vp.max_speed * env.vp.dt))), **envkw)
     ex = PurePursuitExpert(ev)
     res, frames, trajs = [], [], []
     starts = [(s, l, y) for s, l, y in zip(np.linspace(0, scene.track.length, n_eps, endpoint=False),

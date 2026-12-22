@@ -28,7 +28,7 @@ def main():
     pol = DrivingPolicy(len(rig.cams)).to(dev); pol.load_state_dict(torch.load(os.path.join(a.run, "policy.pt"), map_location=dev)); pol.eval()
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     for sh in a.shift:
-        envkw, wrap = SHIFTS[sh]; env = SplatDriveEnv(sc, rig, device=dev, max_steps=900, laps=a.laps, **envkw)
+        envkw, wrap = SHIFTS[sh]; env = SplatDriveEnv(sc, rig, device=dev, max_steps=max(900, int(a.laps * sc.track.length / 0.05)), laps=a.laps, **envkw)
         lag = wrap.get("latency_steps", 0); rng = np.random.default_rng(0)
         obs, info = env.reset(options=dict(s0=a.s0, lat0=0.0, dyaw0=0.0)); hist = [obs] * (lag + 1); last = obs
         rec = {k: [] for k in "x y yaw steer v act_steer act_speed est_lat lat s img".split()}

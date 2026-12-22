@@ -1,0 +1,85 @@
+{
+ "scene_dir": "scenes/alameda",
+ "splat_dir": "scenes/alameda",
+ "rec": "/vol/demo/house_b/rec.npz",
+ "lap_frames": "/vol/demo/house_b/shots.json",
+ "lap_dir": "/vol/demo/house_b",
+ "capture": [
+  231,
+  389
+ ],
+ "photos": "/tmp/photos",
+ "photo_names": "demo/stream_house_photos.txt",
+ "parts": {
+  "stream": 8.0,
+  "morph": 3.6,
+  "drop": 2.6,
+  "outro": 5.5
+ },
+ "cut": 1.35,
+ "stream_cut": 2.15,
+ "island": 3.6,
+ "overview": [
+  0.7,
+  1.42
+ ],
+ "seen_far": 4.0,
+ "follow": [
+  1.35,
+  0.55,
+  1.5
+ ],
+ "title": [
+  "camera-driving-sim",
+  "a small car that drives on three cameras, trained inside a splat of a real house",
+  "photos: Zip-NeRF dataset (Barron et al.), CC BY 4.0"
+ ],
+ "live_capture": "real photo at this point of the capture",
+ "text": {
+  "stream": {
+   "label": "Real house",
+   "sub": "158 of the 1,734 photos, in the order they were taken",
+   "captions": [
+    "following the photographer through the house",
+    "each point appears when a camera first looks at it"
+   ]
+  },
+  "morph": {
+   "label": "Gaussian splats",
+   "sub": "4.2 million splats, trained on 1,048 photos",
+   "captions": [
+    "points become Gaussian splats"
+   ]
+  },
+  "drop": {
+   "label": "MuJoCo car",
+   "sub": "steering, tyres and motor are simulated",
+   "captions": [
+    "dropping a car into the splat"
+   ]
+  },
+  "lap": {
+   "label": "Closed loop",
+   "sub": "camera-only policy  ·  MuJoCo physics  ·  recorded in one take, real time",
+   "captions": [
+    "three cameras and its own speed: no LiDAR, no map, no position",
+    "trained by copying an expert inside this splat",
+    "it stays 2.3 cm from the lane centre on average"
+   ]
+  },
+  "outro": {
+   "label": "Result",
+   "sub": "",
+   "captions": [
+    "one lap: 17.7 m in 15.3 s"
+   ],
+   "card": [
+    "Lap complete",
+    "36 of 36 laps, camera-only policy, 3 training seeds",
+    "version 2: 18 of 18 in the other direction, 36 of 36 with both side cameras dead",
+    "the house's size is an estimate  ·  real-robot photo test: 6.5° steering error, constant steering 10.4°"
+   ]
+  }
+ },
+ "turn_smooth": 14
+}

@@ -1,0 +1,78 @@
+{
+ "scene_dir": "/vol/f1/austin",
+ "splat_dir": "/vol/f1/austin",
+ "rec": "/vol/demo/st_austin/rec.npz",
+ "window": [
+  0,
+  15
+ ],
+ "parts": {
+  "stream": 7.5,
+  "morph": 3.6,
+  "drop": 2.6,
+  "outro": 6.0
+ },
+ "live_capture": "view from this point of the lap",
+ "rig": "scenes/alameda/rig.json",
+ "island": 3.0,
+ "top": 3.0,
+ "seen_far": 4.5,
+ "point": 0.0046,
+ "samples": 48,
+ "text": {
+  "stream": {
+   "label": "COTA, Austin",
+   "sub": "real circuit layout at 1:61  ·  scenery is generated, hairpins are opened up",
+   "captions": [
+    "the layout comes from the real circuit's centreline",
+    "points appear as the camera passes"
+   ]
+  },
+  "morph": {
+   "label": "Gaussian splats",
+   "sub": "2.6 million splats",
+   "captions": [
+    "points become Gaussian splats"
+   ]
+  },
+  "drop": {
+   "label": "MuJoCo car",
+   "sub": "steering, tyres and motor are simulated",
+   "captions": [
+    "dropping a car into the splat"
+   ]
+  },
+  "lap": {
+   "label": "COTA, never seen before",
+   "sub": "this circuit was never used in training  ·  recorded in one take, real time",
+   "captions": [
+    "trained on six other circuits, tested here",
+    "three cameras and its own speed: no LiDAR, no map, no position"
+   ]
+  },
+  "outro": {
+   "label": "Result",
+   "captions": [
+    "the whole recorded lap"
+   ],
+   "card": [
+    "TBD"
+   ]
+  }
+ },
+ "capture_share": 0.42,
+ "overview": [
+  0.55,
+  0.62
+ ],
+ "follow": [
+  1.6,
+  0.95,
+  1.9
+ ],
+ "title": [
+  "Real circuit layouts",
+  "can a camera-only policy drive a track it has never seen?",
+  "trained on six circuits, tested on three others"
+ ]
+}
