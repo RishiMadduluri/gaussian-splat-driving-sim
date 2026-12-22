@@ -3,22 +3,19 @@
 **Photos of a real place in, a closed-loop driving simulator out.** A small car learns to drive through a photoreal
 Gaussian splat of a real house from three cameras and its speed. No LiDAR, no map, no position input.
 
-[![The camera-only policy driving a lap of the house](results/demo_house/demo_preview.gif)](results/demo_house/demo.mp4)
+[![The camera-only policy driving a lap of the house](results/demo_house/demo_preview.gif)](results/demo_house/demo.mp4?raw=true)
 
-**[Watch the full video](results/demo_house/demo.mp4)** (46 s). The driving is one recorded lap of a trained policy; the small
+**[Full video](results/demo_house/demo.mp4?raw=true)** (46 s, 37 MB download). The driving is one recorded lap of a trained policy; the small
 insets are the exact images it was given.
 
-| From photos to a drive, in one shot |
-|---|
-| [![Point cloud of the house growing into splats, then the car driving](results/demo_house_stream/demo_preview.gif)](results/demo_house_stream/demo.mp4) |
-| [Watch](results/demo_house_stream/demo.mp4) (37 s). It follows 158 real photos in the order they were taken; the corner shows the photo itself. The point-by-point build-up is a visualisation: the splat was trained on all its photos at once. Same recorded lap as above. The preview is sped up. |
-
-| | |
-|---|---|
-| **36/36 laps** | camera-only policy in the house, 3 training seeds (95% interval 0.90–1.00) |
-| **106/108 laps** | on three miniature circuits it never trained on, with real layouts and generated scenery (95% interval 0.93–0.99) |
-| **6.5° on real photos** | steering error on 137 real robot-camera frames from two drives never used for training; constant steering gives 10.4° |
-| **22.8 dB PSNR** | splat against 150 held-out photos of the house |
+## Main takeaways
+- **It drives the house from cameras alone.** 36 of 36 laps over three training seeds (95% interval 0.90–1.00).
+- **It handles tracks it never trained on.** 106 of 108 laps on three miniature circuits with real layouts and generated scenery (0.93–0.99).
+- **Its steering partly carries over to real photos.** 6.5° mean error on 137 real robot-camera frames, against 10.4° for constant steering.
+  That gain is encouraging but not yet certain, and no real car has driven yet.
+- **Varied practice fixed two blind spots.** The first version failed every lap driven the other way or without side cameras; the second passed all of them.
+- **Grip is still a weak spot.** On a slippery floor it finishes 26 of 36 laps.
+- **The splat matches the real house closely enough to drive in.** 22.8 dB PSNR against 150 held-out photos.
 
 ## How it works
 
@@ -39,6 +36,13 @@ photos ─► COLMAP poses ─► Gaussian splat ─► floor rebuilt from the p
    what the camera-only policy sees. Position never reaches the policy.
 
 ## Results
+
+### From photos to a drive, in one shot
+[![Point cloud of the house growing into splats, then the car driving](results/demo_house_stream/demo_preview.gif)](results/demo_house_stream/demo.mp4?raw=true)
+
+[Full video](results/demo_house_stream/demo.mp4?raw=true) (37 s, 34 MB download). It follows 158 real photos in the order they were taken; the corner
+shows the photo itself. The point-by-point build-up is a visualisation: the splat was trained on all its photos at once. The lap is the same recorded one
+as in the video at the top. The preview is sped up.
 
 ### Driving in the house
 Two versions, each trained three times from different random seeds. Version 1 saw one lane in one direction. Version 2 also practised the
@@ -65,12 +69,12 @@ Version 1 had memorised one route by sight: it failed every lap in the other dir
 practice fixed both. The delay, servo and dropped-frame rows are the fair test of robustness, because neither version ever practised them.
 
 **Still true:** both directions were practised, so this shows it can learn more than one route, not that it can drive a house it has never
-seen. The slippery floor is mostly a grip limit: from the same twelve starts the expert finishes only 8. The video's lap was driven by version 1.
+seen. The slippery floor is mostly a grip limit: from the same twelve starts the expert finishes only 8. The lap in the house videos was driven by version 1.
 
 ### Can it drive a track it has never seen?
-[![The car on a miniature Circuit of the Americas](results/demo_circuits/demo_preview.gif)](results/demo_circuits/demo.mp4)
+[![The car on a miniature Circuit of the Americas](results/demo_circuits/demo_preview.gif)](results/demo_circuits/demo.mp4?raw=true)
 
-[Watch](results/demo_circuits/demo.mp4) (53 s). One policy was trained on six miniature circuits (Silverstone, Monza, Red Bull Ring, Catalunya,
+[Full video](results/demo_circuits/demo.mp4?raw=true) (53 s, 32 MB download). One policy was trained on six miniature circuits (Silverstone, Monza, Red Bull Ring, Catalunya,
 Melbourne and Budapest, both directions, varied cameras and grip), then driven on three it never trained on. Three training seeds, twelve
 fixed starts each. The preview is sped up; the driving in the video is in real time.
 
@@ -87,6 +91,10 @@ same generator and look, so this shows it can drive a new layout, not a new kind
 unseen circuits. Numbers per seed: [results/circuits/heldout.json](results/circuits/heldout.json).
 
 ### Does the steering carry over to a real camera?
+[![Real robot-camera frames beside splat renders, with the steering for each](results/demo_house/real_robot_preview.gif)](results/demo_house/real_robot_segment.mp4?raw=true)
+
+[Full video](results/demo_house/real_robot_segment.mp4?raw=true) (10 s, 5 MB download). It shows drive A, one of the two.
+
 A splat was built from one drive of a real robot (TUM RGB-D, `freiburg2_pioneer_slam`). Policies were trained only on its renders
 (three per test route), then shown **real frames from two other drives** (`slam3` and `slam2`) and, separately, the render at the same pose.
 
@@ -113,7 +121,34 @@ Per-frame numbers are in [results/real_robot](results/real_robot).
 The house score was measured before the floor was rebuilt. The rebuilt floor draws on all nearby photos, held-out ones included, so it is not
 scored. With it, the drivable scene has 4.2 M splats.
 
-The first version, a synthetic scene with known geometry, is written up in [docs/SYNTHETIC_RESULTS.md](docs/SYNTHETIC_RESULTS.md).
+### First version: a synthetic scene with known geometry
+[![The first demo: a generated outdoor loop](results/demo/demo_preview.gif)](results/demo/demo.mp4?raw=true)
+
+[Full video](results/demo/demo.mp4?raw=true) (29 s, 11 MB download). This generated scene was used to check every part against known geometry. One policy, few
+starts, so read these as checks rather than strong evidence: 3/3 laps only puts the lap rate above 44%.
+
+| Condition | Camera-only policy | Mean distance from centre line |
+|---|---|---|
+| Training loop | 6/6 (expert 6/6) | 5.3 cm (expert 5.3 cm) |
+| New oval road, same landmarks | 4/4 | 4.0 cm |
+| Mirrored road, same landmarks | 4/4 | 6.2 cm |
+| Sharper-looking version of the scene, never trained on | 3/3 | 6.1 cm |
+| Light at 60% / 140% | 3/3, 3/3 | 7.8 cm, 5.9 cm |
+| Cameras tilted 4° / 2 cm higher | 3/3, 3/3 | 6.0 cm, 5.6 cm |
+| Slippery floor (friction 0.35) | 3/3 | 6.6 cm |
+| 100 ms delay / servo off centre | 3/3, 3/3 | 4.3 cm, 4.4 cm |
+| Delay + off-centre servo + 60% light + dropped frames | 3/3 | 5.7 cm |
+| Both side cameras dead | 2/3 | 13.6 cm |
+
+![Driven paths on the training loop, normal conditions and shifts](results/dagger_mujoco/trajectories.png)
+
+| New oval road | Mirrored road |
+|---|---|
+| ![Driven paths on the oval road](results/eval_memorisation/synth_variant1_trajectories.png) | ![Driven paths on the mirrored road](results/eval_memorisation/synth_variant3_trajectories.png) |
+
+Policy-camera clips (download): [normal light](results/dagger_mujoco/policy_nominal.mp4?raw=true), [light at 60%](results/dagger_mujoco/policy_dark_0.6.mp4?raw=true),
+[three cameras on the route](results/views/offset_+0.00m.mp4?raw=true), [30 cm off it](results/views/offset_+0.30m.mp4?raw=true).
+The full write-up is in [docs/SYNTHETIC_RESULTS.md](docs/SYNTHETIC_RESULTS.md).
 
 ## Limits
 - No policy has been tested in a real place it was not trained in. The house policies learned this one house. Version 1 failed the same lane backwards every time (0/18); version 2 drives it only because it practised it (18/18).
@@ -133,13 +168,9 @@ python scripts/make_f1_scene.py --circuit Austin --out scenes/f1_austin   # down
 The house and robot splats are too large for git. `cloud/` (Modal) and `hpc3/` (Slurm) hold the jobs that build them; every script
 has `--help` with an example. To use your own place, start with [docs/CAPTURE_GUIDE.md](docs/CAPTURE_GUIDE.md).
 
-## Contributions
-| Who | What |
-|---|---|
-| Rishi Madduluri | Project idea and goals, requirements (camera-only, MuJoCo physics, closed loop), direction and review |
-| Claude Code (Anthropic) | Wrote the code, tests and docs, and ran the experiments, under that direction |
-
 ## Credits
+All visuals and parts of the code were made with the help of Claude.
+
 - House photos: **Zip-NeRF dataset**, Barron et al., ICCV 2023, `alameda` scene, CC BY 4.0; undistorted copy from **SMERF**, Duckworth et al., 2024.
 - Robot drives: **TUM RGB-D benchmark**, Sturm et al., IROS 2012, CC BY 4.0.
 - Circuit centrelines: **TUM racetrack-database**, Heilmeier et al., LGPL-3.0, traced from **OpenStreetMap** data (© OpenStreetMap contributors, ODbL); downloaded when

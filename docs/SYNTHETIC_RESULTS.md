@@ -5,7 +5,7 @@ The real-house and real-robot results are in the [main README](../README.md).
 
 ![synthetic demo](../results/demo/demo_preview.gif)
 
-Video: [results/demo/demo.mp4](../results/demo/demo.mp4), styled like streaming-reconstruction
+Video: [results/demo/demo.mp4](../results/demo/demo.mp4?raw=true) (download), styled like streaming-reconstruction
 project videos (one full-frame 3D view on charcoal, a top-down map and the live camera as insets).
 In order: a follow camera rides behind the capture camera while the scene appears as a point cloud,
 as that camera first sees it (a visualisation; the simulator always has the whole scene); the points
@@ -163,9 +163,6 @@ anything but pixels and speed. Privileged state is only for the expert, labels a
 - `docs/MILESTONE_PROMPTS.md` paste-ready Claude Code prompts, one per milestone.
 - `docs/RESEARCH.md` Tesla, comma, Waymo, RAD, HUGSIM, Difix3D+, GAE, with sources.
 - `.claude/CLAUDE.md` spec and conventions for Claude Code.
-
-## How this was built
-The code, tests and docs in this repository were written with Claude (Anthropic) as an AI coding agent; the results above come from running them.
 
 ## Honest limits
 - The policy results above are in a *synthetic* splat (a procedural scene stored as Gaussians), so
