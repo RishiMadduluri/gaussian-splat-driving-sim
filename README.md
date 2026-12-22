@@ -1,7 +1,6 @@
 # camera-driving-sim
 
-**Photos of a real place in, a closed-loop driving simulator out.** A small car learns to drive through a photoreal
-Gaussian splat of a real house from three cameras and its speed. No LiDAR, no map, no position input.
+In this project, a small car learns to drive through a photorealistic Gaussian splat of a real house, using only three cameras and its speed.
 
 [![The camera-only policy driving a lap of the house](results/demo_house/demo_preview.gif)](results/demo_house/demo.mp4?raw=true)
 
@@ -51,11 +50,11 @@ photos ─► COLMAP poses ─► Gaussian splat ─► floor rebuilt from the p
 ## Results
 
 ### Driving in the house
-Two versions, each trained three times from different random seeds. Version 1 saw one lane in one direction. Version 2 also practised the
+Two versions, each trained three times from different random seeds. Version 1 saw one lane in one direction. Version 2 also practiced the
 other direction, with cameras tilted up to 3° and moved up to 2 cm, varying floor grip, and side cameras that sometimes went dark. Each
 seed drives from the same twelve fixed starts (six for the reversed lane), some off-centre and turned on purpose; a lap is 17.7 m.
 
-| Condition | Version 1 | Version 2 | 95% interval, version 2 | Did version 2 practise it? |
+| Condition | Version 1 | Version 2 | 95% interval, version 2 | Did version 2 practice it? |
 |---|---|---|---|---|
 | Expert, which reads its true position | 36/36 | 36/36 | 0.90–1.00 |  |
 | **Camera-only policy** | 36/36 | 36/36 | 0.90–1.00 |  |
@@ -72,9 +71,9 @@ seed drives from the same twelve fixed starts (six for the reversed lane), some 
 | Slippery floor (friction 0.35) | 27/36 | 26/36 | 0.56–0.84 | down to 0.4 |
 
 Version 1 had memorised one route by sight: it failed every lap in the other direction and every lap without side cameras. Varied
-practice fixed both. The delay, servo and dropped-frame rows are the fair test of robustness, because neither version ever practised them.
+practice fixed both. The delay, servo and dropped-frame rows are the fair test of robustness, because neither version ever practiced them.
 
-**Still true:** both directions were practised, so this shows it can learn more than one route, not that it can drive a house it has never
+**Still true:** both directions were practiced, so this shows it can learn more than one route, not that it can drive a house it has never
 seen. The slippery floor is mostly a grip limit: from the same twelve starts the expert finishes only 8. The lap in the house videos was driven by version 1.
 
 ### Can it drive a track it has never seen?
@@ -152,10 +151,9 @@ starts, so read these as checks rather than strong evidence: 3/3 laps only puts 
 
 Policy-camera clips (download): [normal light](results/dagger_mujoco/policy_nominal.mp4?raw=true), [light at 60%](results/dagger_mujoco/policy_dark_0.6.mp4?raw=true),
 [three cameras on the route](results/views/offset_+0.00m.mp4?raw=true), [30 cm off it](results/views/offset_+0.30m.mp4?raw=true).
-The full write-up is in [docs/SYNTHETIC_RESULTS.md](docs/SYNTHETIC_RESULTS.md).
 
 ## Limits
-- No policy has been tested in a real place it was not trained in. The house policies learned this one house. Version 1 failed the same lane backwards every time (0/18); version 2 drives it only because it practised it (18/18).
+- No policy has been tested in a real place it was not trained in. The house policies learned this one house. Version 1 failed the same lane backwards every time (0/18); version 2 drives it only because it practiced it (18/18).
 - **The house footage is public, not mine**: Zip-NeRF's `alameda` capture. The size of the house is an estimate (1.44 m per
   COLMAP unit) from standard counter, table and door heights.
 - The car in the video is a 3D model lit by the splat; the physics car is a 26 cm wheelbase MuJoCo model. No real car has driven yet.
