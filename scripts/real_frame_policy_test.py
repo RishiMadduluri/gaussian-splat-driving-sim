@@ -91,7 +91,7 @@ def main():
     slot = [c.name for c in rig.cams].index(a.real_slot)
     cam = rig.cams[slot]
     from splatdrive.vehicle import VehicleParams
-    vp = VehicleParams.preset(sc.meta.get("scale_preset", "rc"))
+    vp = VehicleParams.for_scene(sc.meta)
     expert = PurePursuitExpert(_StubEnv(sc, vp))
     speed = a.speed if a.speed is not None else 0.5 * vp.max_speed
     T = np.array(sc.meta.get("T_world_from_ply", np.eye(4)))

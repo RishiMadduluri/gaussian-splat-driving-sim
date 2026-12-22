@@ -6,7 +6,7 @@ Measure tau on the real car later (step the servo, film it) and put it here.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -27,6 +27,11 @@ class VehicleParams:
         if name == "car":
             return VehicleParams(wheelbase=2.8, max_steer_deg=30.0, steer_tau=0.15, max_speed=12.0, max_accel=3.0, dt=0.1)
         raise ValueError(name)
+
+    @staticmethod
+    def for_scene(meta: dict) -> "VehicleParams":
+        """The scene's preset with its own limits on top, e.g. scene.json "vehicle": {"max_speed": 1.2} indoors."""
+        return replace(VehicleParams.preset(meta.get("scale_preset", "rc")), **meta.get("vehicle", {}))
 
 
 class Vehicle:

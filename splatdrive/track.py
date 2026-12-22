@@ -26,6 +26,7 @@ class Track:
         self.length = float(self.s[-1])
         self.tangent = seg / np.maximum(self.seg_len[:, None], 1e-9)
         self.heading = np.arctan2(self.tangent[:, 1], self.tangent[:, 0])
+        if not closed: self.heading = np.append(self.heading, self.heading[-1])  # one per vertex, like a closed route
 
     # -----------------------------------------------------------------
     @staticmethod

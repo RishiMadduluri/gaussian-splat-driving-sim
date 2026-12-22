@@ -9,7 +9,11 @@ import numpy as np
 
 def splat_heightfield(scene, cell: float | None = None, min_height: float | None = None, max_height: float | None = None,
                       min_opacity: float = 0.5, margin: float = 2.0, exclude_road: bool = True) -> dict:
+    """Two optional scene.json keys for splats of real places, which carry stray splats in mid-air:
+    hf_min_splats (a cell is solid only with this many) and lane_margin_m (free space known to exist beside the
+    lane, normally the car's half-width less one cell, because the lane marks where the car's centre may go)."""
     scale = float(scene.meta.get("scale", 1.0))
+    need, side = int(scene.meta.get("hf_min_splats", 1)), float(scene.meta.get("lane_margin_m", 0.0))
     cell = cell or 0.04 * scale
     min_height = min_height if min_height is not None else 0.03 * scale
     max_height = max_height or 1.0 * scale
@@ -26,13 +30,15 @@ def splat_heightfield(scene, cell: float | None = None, min_height: float | None
     if exclude_road:  # anything inside the drivable corridor is treated as paint/noise, not an obstacle
         _, lat, j = tr.project(P[keep, :2])
         idx = np.flatnonzero(keep)
-        keep[idx[np.abs(lat) < tr.hw_at(j)]] = False
+        keep[idx[np.abs(lat) < tr.hw_at(j) + side]] = False
     ncol = int(np.ceil((hi[0] - lo[0]) / cell))
     nrow = int(np.ceil((hi[1] - lo[1]) / cell))
     H = np.zeros((nrow, ncol), np.float32)
     ix = np.clip(((P[keep, 0] - lo[0]) / cell).astype(int), 0, ncol - 1)
     iy = np.clip(((P[keep, 1] - lo[1]) / cell).astype(int), 0, nrow - 1)
     np.maximum.at(H, (iy, ix), (z[keep] + rad[keep]).astype(np.float32))
+    if need > 1:
+        n = np.zeros((nrow, ncol), int); np.add.at(n, (iy, ix), 1); H[n < need] = 0
     top = float(max(H.max(), 1e-3))
     rx, ry = (hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2
     return {"nrow": nrow, "ncol": ncol, "size": [rx, ry, top, 0.01 * scale], "data": (H / top).tolist(),

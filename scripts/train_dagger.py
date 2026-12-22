@@ -78,7 +78,8 @@ def collect(beta: float, noise: float, n_eps: int):
     """Roll out; execute expert w.p. beta (plus noise), else the learner. Label with the expert."""
     stats = []
     for ep in range(n_eps):
-        obs, info = env.reset(seed=int(rng.integers(1 << 30)))
+        seed, tr = int(rng.integers(1 << 30)), scene.track       # open routes start anywhere too, not only at the beginning
+        obs, info = env.reset(seed=seed, options=None if tr.closed else {"s0": float(rng.uniform(0, 0.8 * tr.length))})
         for t in range(a.steps):
             st = env.state()
             lab = expert(st)

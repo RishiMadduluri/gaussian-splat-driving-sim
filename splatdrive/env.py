@@ -30,7 +30,7 @@ class SplatDriveEnv(gym.Env):
                  brightness: float = 1.0, seed: int | None = None, dynamics: str = "mujoco", friction: float = 1.0,
                  collide: bool = True, offroad_margin: float = 0.0):
         self.scene, self.rig = scene, rig
-        self.vp = vparams or VehicleParams.preset(scene.meta.get("scale_preset", "rc"))
+        self.vp = vparams or VehicleParams.for_scene(scene.meta)
         if dynamics == "mujoco":
             from .mj_scene import splat_heightfield
             from .mj_vehicle import MujocoVehicle
@@ -134,8 +134,9 @@ class PurePursuitExpert:
     def __init__(self, env: SplatDriveEnv, lookahead: float | None = None, lat_accel: float | None = None):
         self.env = env
         L = env.vp.wheelbase
-        self.lookahead = lookahead or 1.75 * L
-        self.lat_accel = lat_accel or (2.0 if env.vp.max_speed <= 3 else 3.0)
+        tuned = env.scene.meta.get("expert", {})        # narrow indoor lanes want a tighter, slower line
+        self.lookahead = lookahead or tuned.get("lookahead") or 1.75 * L
+        self.lat_accel = lat_accel or tuned.get("lat_accel") or (2.0 if env.vp.max_speed <= 3 else 3.0)
 
     def __call__(self, state=None):
         e = self.env

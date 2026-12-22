@@ -1,0 +1,57 @@
+{
+ "name": "pioneer",
+ "scale_preset": "rc",
+ "scale": 1.0,
+ "ground_z": 0.0,
+ "vehicle": {
+  "max_speed": 1.0
+ },
+ "hf_min_splats": 3,
+ "lane_margin_m": 0.06,
+ "bg": [
+  0,
+  0,
+  0
+ ],
+ "ply": "scene.ply",
+ "T_world_from_ply": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "scale_source": "motion capture shipped with the dataset",
+ "source": "TUM RGB-D freiburg2/pioneer (CC BY 4.0)",
+ "route": {
+  "route_m": 8.64,
+  "min_turn_radius_m": 0.68,
+  "route_frames": [
+   "train1_0201.png",
+   "train1_0271.png"
+  ],
+  "camera_height_m": 0.566,
+  "camera_tilt_deg": 5.999,
+  "heldout_frames_on_route": 86,
+  "heldout_frames": 211
+ }
+}

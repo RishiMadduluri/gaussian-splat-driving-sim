@@ -22,8 +22,11 @@ def chunk(job: str, a: int, b: int):
     import subprocess
     d = f"/vol/demo/{job}"
     try:
-        subprocess.run(f"cd {d} && python -u /root/blender_car.py -- shots.json /vol/demo/CarConcept.glb car {a} {b} 2>&1 | grep -E 'CAR|FRAME|OK|Error|error|DEVICE'",
-                       shell=True, check=True)
+        subprocess.run(f"set -o pipefail; cd {d} && python -u /root/blender_car.py -- shots.json /vol/demo/CarConcept.glb car {a} {b} 2>&1 | grep -E 'CAR|FRAME|OK|Error|error|DEVICE'",
+                       shell=True, check=True, executable="/bin/bash")
+        import os
+        want = json.load(open(f"{d}/shots.json"))["frames"][a:b]; miss = [a + i for i, f in enumerate(want) if f.get("car") and not os.path.exists(f"{d}/car/{a + i:05d}.exr")]
+        print("CHUNK", a, b, "without a car image (off screen or failed):", len(miss), miss[:5])
     finally:
         vol.commit()
 

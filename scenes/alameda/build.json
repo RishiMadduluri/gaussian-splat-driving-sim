@@ -47,5 +47,12 @@
  "max_half_width": 0.32,
  "clear_m": 0.55,
  "source": "Zip-NeRF 'alameda' (CC BY 4.0)",
- "stiffness": 9
+ "stiffness": 9,
+ "vehicle": {
+  "max_speed": 1.2
+ },
+ "expert": {
+  "lookahead": 0.25,
+  "lat_accel": 1.2
+ }
 }

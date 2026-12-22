@@ -1,0 +1,15 @@
+{
+ "cameras": [
+  {
+   "name": "front",
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.566,
+   "yaw_deg": 0.0,
+   "pitch_deg": 5.999,
+   "hfov_deg": 60.0,
+   "width": 128,
+   "height": 96
+  }
+ ]
+}

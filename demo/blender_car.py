@@ -147,6 +147,7 @@ for i in range(a, b):
     path = os.path.join(out, f"{i:05d}.exr")
     if os.path.exists(path): continue
     f = F[i]
+    if not f.get("car"): continue          # a shot of the empty scene
     cam.matrix_world = Matrix(f["c2w"]) @ CV
     cam.data.lens = f["fy"] * 24 / shots["height"]
     x, y, yaw = f["car"]
@@ -154,6 +155,7 @@ for i in range(a, b):
     for k, wh in wheels.items():
         wh["steer"].rotation_euler = (0, 0, f["steer"] if k.startswith("Front") else 0)
         wh["spin"].rotation_euler = (f["roll"], 0, 0)
+    if not f.get("env") and os.path.exists(f"env/{i:05d}.hdr"): f["env"] = f"env/{i:05d}.hdr"      # from render_splat.py
     if f.get("env") and f["env"] != last:
         old = env.image; env.image = bpy.data.images.load(f["env"]); last = f["env"]
         if old: bpy.data.images.remove(old)

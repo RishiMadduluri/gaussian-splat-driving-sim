@@ -8,3 +8,6 @@ capture/**/*.mp4
 *.npz
 .pytest_cache/
 .venv/
+# large splats: rebuild with scripts/train_splat.py
+scenes/alameda/*.ply
+scenes/pioneer/*.ply

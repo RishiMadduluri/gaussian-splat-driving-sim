@@ -36,6 +36,15 @@
   ]
  ],
  "scale_source": "estimate from standard furniture heights in the splat's depth (kitchen counter 0.91 m, table 0.75 m, door 2.03 m gave 1.41-1.47)",
+ "vehicle": {
+  "max_speed": 1.2
+ },
+ "expert": {
+  "lookahead": 0.25,
+  "lat_accel": 1.2
+ },
+ "hf_min_splats": 3,
+ "lane_margin_m": 0.06,
  "source": "Zip-NeRF 'alameda' (CC BY 4.0)",
  "route": {
   "route_m": 17.7,
