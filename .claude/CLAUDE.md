@@ -1,4 +1,4 @@
-# CLAUDE.md - camera-driving-sim (splatdrive)
+# CLAUDE.md - gaussian-splat-driving-sim (splatdrive)
 
 ## What this project is
 A closed-loop driving simulator built from Gaussian splats of real places, captured

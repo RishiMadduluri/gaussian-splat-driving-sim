@@ -1,4 +1,4 @@
-# camera-driving-sim
+# Gaussian Splat Driving and Training Sim
 
 In this project, a small car learns to drive through a photorealistic Gaussian splat of a real house, using only three cameras and its speed.
 

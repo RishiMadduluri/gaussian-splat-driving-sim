@@ -118,7 +118,7 @@ path), `topdown/` (the scene map with route and capture path), `novel_view_demo/
 
 ## Quickstart
 ```bash
-cd camera-driving-sim
+cd gaussian-splat-driving-sim
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt            # Mac/CPU; on the 2070 Super add: pip install gsplat nerfstudio
 python scripts/check_env.py                        # what your machine can do + render speed

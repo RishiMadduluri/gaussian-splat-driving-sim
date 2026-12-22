@@ -1,6 +1,6 @@
 #!/bin/bash
 # Video -> splat -> aligned scene on a free (preemptible) HPC3 GPU.
-#   rsync -av capture/hallway/ <UCInetID>@access-hpc3.rcic.uci.edu:/pub/<UCInetID>/camera-driving-sim/capture/hallway/
+#   rsync -av capture/hallway/ <UCInetID>@access-hpc3.rcic.uci.edu:/pub/<UCInetID>/gaussian-splat-driving-sim/capture/hallway/
 #   sbatch --export=ALL,NAME=hallway,CAM_H=0.15,HALF_W=0.6 hpc3/reconstruct.sbatch
 # A splatfacto run is ~30-60 min on an A30-class GPU (estimate); if preempted it simply reruns.
 #SBATCH --job-name=splat-recon
