@@ -9,14 +9,15 @@ import numpy as np
 
 def splat_heightfield(scene, cell: float | None = None, min_height: float | None = None, max_height: float | None = None,
                       min_opacity: float = 0.5, margin: float = 2.0, exclude_road: bool = True) -> dict:
-    """Two optional scene.json keys for splats of real places, which carry stray splats in mid-air:
+    """Optional scene.json keys for splats of real places, which have overhangs and stray splats in mid-air:
+    hf_max_height (m; higher things cannot touch the car, and a heightfield would extend them down to the floor),
     hf_min_splats (a cell is solid only with this many) and lane_margin_m (free space known to exist beside the
     lane, normally the car's half-width less one cell, because the lane marks where the car's centre may go)."""
     scale = float(scene.meta.get("scale", 1.0))
     need, side = int(scene.meta.get("hf_min_splats", 1)), float(scene.meta.get("lane_margin_m", 0.0))
     cell = cell or 0.04 * scale
     min_height = min_height if min_height is not None else 0.03 * scale
-    max_height = max_height or 1.0 * scale
+    max_height = max_height or float(scene.meta.get("hf_max_height", 1.0 * scale))
     g = scene.g
     P = g.means.cpu().numpy()
     op = g.opacities().cpu().numpy()

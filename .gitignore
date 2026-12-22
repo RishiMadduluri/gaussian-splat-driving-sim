@@ -11,3 +11,4 @@ capture/**/*.mp4
 # large splats: rebuild with scripts/train_splat.py
 scenes/alameda/*.ply
 scenes/pioneer/*.ply
+scenes/alameda_reversed/*.ply

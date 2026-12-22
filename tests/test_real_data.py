@@ -71,11 +71,28 @@ def test_stray_splats_are_not_walls_but_dense_ones_are():
     from splatdrive.mj_scene import splat_heightfield
     from splatdrive.track import Track
     a = np.linspace(0, 2 * np.pi, 60, endpoint=False); tr = Track(2 * np.c_[np.cos(a), np.sin(a)], 0.2)
-    P = np.array([[2.25, 0, .1]] * 9 + [[2.5, 0, .1]] * 9 + [[-2.5, 0, .1]]); n = len(P); t = lambda v: torch.tensor(np.asarray(v), dtype=torch.float32)
+    P = np.array([[2.25, 0, .1]] * 9 + [[2.5, 0, .1]] * 9 + [[-2.5, 0, .1]] + [[0, 2.5, .6]] * 9); n = len(P); t = lambda v: torch.tensor(np.asarray(v), dtype=torch.float32)
     g = Gaussians(t(P), t([[1, 0, 0, 0]] * n), torch.full((n, 3), -5.0), torch.full((n,), 4.0), torch.zeros(n, 3))
 
-    def solid(x, **meta):
+    def solid(x, y=0.0, **meta):
         h = splat_heightfield(SimpleNamespace(meta=meta, g=g, track=tr, ground_z=0.0)); H = np.reshape(h["data"], (h["nrow"], h["ncol"]))
-        lo = np.array(h["pos"][:2]) - h["size"][:2]; i = ((np.array([x, 0]) - lo) / h["cell"]).astype(int); return H[i[1], i[0]] > 0
+        lo = np.array(h["pos"][:2]) - h["size"][:2]; i = ((np.array([x, y]) - lo) / h["cell"]).astype(int); return H[i[1], i[0]] > 0
     assert solid(2.25) and solid(2.5) and solid(-2.5)
     k = dict(hf_min_splats=3, lane_margin_m=0.06); assert solid(2.5, **k) and not solid(2.25, **k) and not solid(-2.5, **k)
+    assert solid(0, 2.5) and not solid(0, 2.5, hf_max_height=0.3)      # a shelf at 60 cm does not block a 15 cm car
+
+
+def test_a_car_that_cannot_move_ends_the_episode_as_a_crash():
+    from splatdrive import Gaussians, Rig, Scene
+    from splatdrive.env import SplatDriveEnv
+    from splatdrive.track import Track
+    a = np.linspace(0, 2 * np.pi, 60, endpoint=False); t = lambda v: torch.tensor(v, dtype=torch.float32)
+    g = Gaussians(t([[0., 0, .1]]), t([[1., 0, 0, 0]]), t([[-5.] * 3]), t([4.]), torch.zeros(1, 3))
+    e = SplatDriveEnv(Scene(g, Track(2 * np.c_[np.cos(a), np.sin(a)], 0.2), {"scale": 1.0}), Rig.preset("front", 32, 24)); e.reset(options={"s0": 0.0}); real = e.car.step
+
+    def pinned(steer, speed): real(steer, 0.0); e.car.v = 0.0
+    e.car.step = pinned; n = 0
+    while True:
+        _, _, term, trunc, info = e.step(np.array([0.0, 0.5])); n += 1
+        if term or trunc: break
+    assert term and info["stuck"] and info["crashed"] and n * e.vp.dt < 1.2

@@ -58,5 +58,6 @@
   ],
   "floor_inliers": 58235,
   "median_camera_height_m": 1.33
- }
+ },
+ "hf_max_height": 0.3
 }

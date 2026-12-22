@@ -73,7 +73,7 @@ class SplatDriveEnv(gym.Env):
         n = np.array([-np.sin(h), np.cos(h)])
         p = xy + lat * n
         self.car.reset(p[0], p[1], h + dyaw, opts.get("v0", 0.5 * self.vp.max_speed))
-        self.t = 0
+        self.t = self.stalled = 0
         self.s_prev, _, _ = tr.project(np.array([self.car.x, self.car.y]))
         self.progress = 0.0
         obs, info = self._observe()
@@ -90,14 +90,17 @@ class SplatDriveEnv(gym.Env):
         self.progress += ds
         obs, info = self._observe()
         hw = float(tr.hw_at(int(jseg)))  # local corridor half-width (may vary along the route)
-        crashed = bool(getattr(self.car, "crashed", False))
+        # one second of throttle without moving: a wheel is caught on something, which is a crash too
+        self.stalled = self.stalled + 1 if sp > 0.15 and abs(self.car.v) < 0.02 * self.vp.max_speed else 0
+        stuck = self.stalled * self.vp.dt >= 1.0
+        crashed = bool(getattr(self.car, "crashed", False)) or stuck
         offroad = abs(info["lateral"]) > hw + self.offroad_margin or crashed
         reward = ds / (self.vp.max_speed * self.vp.dt) - 0.3 * (info["lateral"] / hw) ** 2 - (5.0 if offroad else 0.0)
         novel = self.novelty_limit is not None and info["novelty"] > self.novelty_limit
         terminated = bool(offroad or novel)
         done_lap = self.progress >= self.laps * tr.length if tr.closed else s >= tr.length - 0.05
         truncated = bool(self.t >= self.max_steps or done_lap)
-        info.update(offroad=offroad, crashed=crashed, novelty_exceeded=novel, lap_complete=bool(done_lap))
+        info.update(offroad=offroad, crashed=crashed, stuck=stuck, novelty_exceeded=novel, lap_complete=bool(done_lap))
         return obs, float(reward), terminated, truncated, info
 
     # ------------------------------------------------------------------

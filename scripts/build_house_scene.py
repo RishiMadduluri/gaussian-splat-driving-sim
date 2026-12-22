@@ -127,7 +127,7 @@ def main():
                  min_turn_radius_m=round(float(min_radius(p, L)), 3), half_width_m=[round(float(x), 3) for x in (hw.min(), np.median(hw), hw.max())],
                  floor_inliers=int(k), median_camera_height_m=round(float(np.median(Cw[:, 2])), 2))
     json.dump(dict(name=os.path.basename(a.out.rstrip("/")), scale_preset="rc", scale=1.0, ground_z=0.0, bg=[0, 0, 0], ply="scene.ply",
-                   T_world_from_ply=T.tolist(), scale_source=cfg["scale_source"], **{k: cfg[k] for k in ("vehicle", "expert") if k in cfg}, hf_min_splats=3, lane_margin_m=round(cfg["car_half_width"] - 0.04, 3), source=cfg.get("source"), route=stats),
+                   T_world_from_ply=T.tolist(), scale_source=cfg["scale_source"], **{k: cfg[k] for k in ("vehicle", "expert") if k in cfg}, hf_max_height=0.3, hf_min_splats=3, lane_margin_m=round(cfg["car_half_width"] - 0.04, 3), source=cfg.get("source"), route=stats),
               open(os.path.join(a.out, "scene.json"), "w"), indent=1)
     print(json.dumps(stats))
     from PIL import Image, ImageDraw
