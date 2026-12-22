@@ -1,0 +1,254 @@
+{
+ "alameda/expert/nominal": {
+  "laps": 36,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "12/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.9,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   2.3,
+   2.3,
+   2.3
+  ]
+ },
+ "alameda/policy/nominal": {
+  "laps": 36,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "12/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.9,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   2.2,
+   2.4,
+   2.2
+  ]
+ },
+ "alameda/policy/latency100ms": {
+  "laps": 34,
+  "episodes": 36,
+  "per_seed": [
+   "11/12",
+   "11/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.82,
+   0.98
+  ],
+  "mean_abs_lat_cm": [
+   2.3,
+   3.1,
+   1.9
+  ]
+ },
+ "alameda/policy/steer_bias": {
+  "laps": 32,
+  "episodes": 36,
+  "per_seed": [
+   "11/12",
+   "11/12",
+   "10/12"
+  ],
+  "wilson95": [
+   0.75,
+   0.96
+  ],
+  "mean_abs_lat_cm": [
+   2.4,
+   2.7,
+   2.6
+  ]
+ },
+ "alameda/policy/dark": {
+  "laps": 36,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "12/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.9,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   2.2,
+   2.3,
+   2.1
+  ]
+ },
+ "alameda/policy/bright": {
+  "laps": 36,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "12/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.9,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   2.2,
+   2.2,
+   2.1
+  ]
+ },
+ "alameda/policy/pitch4": {
+  "laps": 20,
+  "episodes": 36,
+  "per_seed": [
+   "9/12",
+   "4/12",
+   "7/12"
+  ],
+  "wilson95": [
+   0.4,
+   0.7
+  ],
+  "mean_abs_lat_cm": [
+   3.9,
+   4.9,
+   3.4
+  ]
+ },
+ "alameda/policy/height2cm": {
+  "laps": 34,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "11/12",
+   "11/12"
+  ],
+  "wilson95": [
+   0.82,
+   0.98
+  ],
+  "mean_abs_lat_cm": [
+   3.3,
+   4.4,
+   3.1
+  ]
+ },
+ "alameda/policy/slippery": {
+  "laps": 27,
+  "episodes": 36,
+  "per_seed": [
+   "9/12",
+   "9/12",
+   "9/12"
+  ],
+  "wilson95": [
+   0.59,
+   0.86
+  ],
+  "mean_abs_lat_cm": [
+   4.8,
+   4.6,
+   5.6
+  ]
+ },
+ "alameda/policy/frame_drop": {
+  "laps": 35,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "12/12",
+   "11/12"
+  ],
+  "wilson95": [
+   0.86,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   2.2,
+   2.4,
+   2.3
+  ]
+ },
+ "alameda/policy/combined": {
+  "laps": 34,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "11/12",
+   "11/12"
+  ],
+  "wilson95": [
+   0.82,
+   0.98
+  ],
+  "mean_abs_lat_cm": [
+   2.3,
+   2.5,
+   2.7
+  ]
+ },
+ "alameda/policy/front_only": {
+  "laps": 0,
+  "episodes": 36,
+  "per_seed": [
+   "0/12",
+   "0/12",
+   "0/12"
+  ],
+  "wilson95": [
+   0.0,
+   0.1
+  ],
+  "mean_abs_lat_cm": [
+   10.0,
+   10.5,
+   10.9
+  ]
+ },
+ "alameda_reversed/expert/nominal": {
+  "laps": 18,
+  "episodes": 18,
+  "per_seed": [
+   "6/6",
+   "6/6",
+   "6/6"
+  ],
+  "wilson95": [
+   0.82,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   2.2,
+   2.2,
+   2.2
+  ]
+ },
+ "alameda_reversed/policy/nominal": {
+  "laps": 0,
+  "episodes": 18,
+  "per_seed": [
+   "0/6",
+   "0/6",
+   "0/6"
+  ],
+  "wilson95": [
+   0.0,
+   0.18
+  ],
+  "mean_abs_lat_cm": [
+   11.3,
+   10.4,
+   10.9
+  ]
+ }
+}

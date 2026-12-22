@@ -19,11 +19,11 @@
     "in 15.3 seconds"
    ],
    [
-    "2.1 cm",
+    "2.3 cm",
     "mean distance from the lane centre"
    ],
    [
-    "30 / 30",
+    "36 / 36",
     "laps finished, 3 training seeds"
    ]
   ]
@@ -32,5 +32,31 @@
   "title": "Does it transfer to a real camera?",
   "sub": "Trained only on renders, tested on real photos from robot drives it never saw (TUM RGB-D). One of two drives shown.",
   "stat": "both drives: 6.5° mean error, constant steering 10.4°"
+ },
+ "end": {
+  "title": "camera-driving-sim",
+  "rows": [
+   [
+    "36 / 36",
+    "laps in the house, camera-only policy, 3 training seeds"
+   ],
+   [
+    "34 / 36",
+    "with dim light, 100 ms delay, dropped frames and an off-centre servo, all at once"
+   ],
+   [
+    "6.5°",
+    "steering error on 137 real photos (constant steering: 10.4°)"
+   ],
+   [
+    "22.8 dB",
+    "splat quality on 150 photos it never saw"
+   ]
+  ],
+  "credits": [
+   "Everything is simulated except the photos and the real robot footage. The house's size is an estimate.",
+   "House photos: Zip-NeRF dataset (Barron et al.), CC BY 4.0.  Robot drives: TUM RGB-D benchmark (Sturm et al.), CC BY 4.0.",
+   "Car model: Car Concept, Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0. Project by Rishi Madduluri."
+  ]
  }
 }

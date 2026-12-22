@@ -1,167 +1,118 @@
-# camera-driving-sim: a camera-only self-driving sim built from your own video
+# camera-driving-sim
 
-![splatdrive demo: the splat streams in along the capture path, then the camera-only policy drives a lap](results/demo/demo_preview.gif)
+**Photos of a real place in, a closed-loop driving simulator out.** A small car learns to drive through a photoreal
+Gaussian splat of a real house from three cameras and its speed. No LiDAR, no map, no position input.
 
-Full video: [results/demo/demo.mp4](results/demo/demo.mp4). What it shows, in order: the capture path and a
-point cloud streaming in along it, the points turning into Gaussian splats, the camera flying down
-into the car, then a closed-loop lap driven by the camera-only policy with MuJoCo physics (chase
-view with the rig's camera frustums, splat depth inset, bird's-eye map, the exact 96x72 pixels the
-policy sees, and its own position estimate against the truth). The scene is the procedural splat
-stand-in (high-quality version), not a real capture yet. The policy was trained on the plain
-version of this scene and drives the high-quality one zero-shot: 3/3 laps, 6.1 cm mean offset.
+[![The camera-only policy driving a lap of the house](results/demo_house/demo_preview.gif)](results/demo_house/demo.mp4)
 
-The splat files are standard 3DGS PLYs: drop `scenes/synth_loop_hq/scene.ply` into any web splat
-viewer (for example SuperSplat) to fly around the 3D scene.
+**[Watch the full video](results/demo_house/demo.mp4)** (46 s). The driving is one recorded lap of a trained policy; the small
+insets are the exact images it was given.
 
-**Verdict: yes, it's possible, and the core of it now runs.** A phone video → Gaussian
-splat → closed-loop simulator where a car with 3 cheap cameras learns to drive from pixels
-alone, with MuJoCo doing the car physics and collisions. It is photoreal *near where you
-filmed*. The one hard limit is views the phone never saw: when the car drifts far off the
-recorded path, a pure splat breaks down (Waymo says the same about splats in its Feb 2026
-World Model post). The plan handles that with capture design, a measured "trusted
-corridor", and diffusion repair (Difix3D+ / GAE) as a later milestone.
-
-Everything except the splat training (needs CUDA: your 2070 Super, HPC3 or a ~$1 cloud run)
-was built and tested here on a 4-core CPU with no GPU.
-
-## What was built and tested (Dec 21, 2026)
-| Piece | Status |
+| | |
 |---|---|
-| `splatdrive/render.py` splat rasteriser: gsplat on CUDA, pure-PyTorch on CPU/Mac (vectorised + reference) | tested: both torch paths agree to 2e-4 |
-| `splatdrive/mj_vehicle.py` **MuJoCo car**: Ackermann steering servos with lag, rear-wheel drive through an open differential, speed loop on wheel rpm, tyre friction | tested: tracks speed, slight understeer vs bicycle model, spins out on a slippery floor (μ 0.2) |
-| `splatdrive/mj_scene.py` splat → **MuJoCo heightfield** so walls/cones/trees are solid | tested: driving at a wall is a detected crash |
-| `splatdrive/rig.py` multi-camera rig (front / 3cam / 4cam presets or your own JSON) | tested: projection geometry |
-| `splatdrive/env.py` gymnasium env + privileged pure-pursuit expert | expert laps 6/6 |
-| `splatdrive/policy.py` + `scripts/train_dagger.py` camera-only CNN trained with DART + DAgger, evaluated under shifts | results below |
-| `splatdrive/sensors.py` simulated 2D LiDAR from the same splat (camera vs LiDAR in one world) | tested: wall at 2 m reads 2 m |
-| `scripts/align_scene.py` reconstructed splat → gravity, ground, metric scale, route | tested on a fake COLMAP capture in a random frame: **1.6% scale error, 0.01° tilt, 2.5 mm ground error** |
-| `scripts/extract_frames.py` sharpest-frame video → images | tested |
-| `scripts/reconstruct.sh` ffmpeg → COLMAP → splatfacto (gsplat) → export → align → renders | written, **not run here** (no CUDA/COLMAP in this container) |
-| `scripts/novel_view_eval.py` render quality vs distance from the recorded path (held-out passes) | synthetic demo runs |
-| `scripts/export_dataset.py` cameras + splat depth + LiDAR + top-down occupancy for BEV nets | tested |
-| `scripts/render_views.py`, `scripts/topdown.py`, `scripts/check_env.py` | tested |
-| `scripts/eval_policy.py` + `splatdrive/evaluate.py` memorisation test, harder shifts (latency, servo trim, deadband, dropped frames, dead side cameras, combined), Wilson intervals, p95/max offset, lap time | results below |
-| Corridor width that varies along the route (`Track`, `--varying-width` scene, `align_scene.py --width-from-passes / --width-csv`) | tested: recovers a 0.23-0.75 m varying width from side passes |
-| `scripts/real_frame_policy_test.py` policy steering on REAL held-out frames vs splat renders at the same poses (+ `make_fake_heldout.py`) | checked on fake phone frames |
-| `scripts/make_demo_video.py` paper-style demo video (point cloud streaming in along the capture path, points-to-splats morph, fly-in, chase view with frustums, depth inset, BEV, all cameras, policy input, live stats, results card) | rendered: `results/demo/` |
-| `make_synthetic_scene.py --hq` same layout, better looks: sun shading, contact shadows, sky dome with clouds, crisp paint, ground to the horizon | policy drives it zero-shot, 3/3 |
-| `tests/` 14 pytest checks | all pass |
+| **36/36 laps** | camera-only policy in the house, 3 training seeds (95% interval 0.90–1.00) |
+| **6.5° on real photos** | steering error on 137 real robot-camera frames from two drives never used for training; constant steering gives 10.4° |
+| **22.8 dB PSNR** | splat against 150 held-out photos of the house |
 
-### First results (synthetic splat scene, MuJoCo car, 3 cameras at 96×72, CPU)
-DAgger: 1 expert round with steering noise + 3 learner rounds, 3,200 labelled frames, 35 min
-total on 4 CPU cores. Evaluation: full laps of the 20.9 m loop (1 m wide road) from perturbed
-starts (±0.15 m, ±8°). "Self-estimate error" is how far the policy's own guess of its position
-on the road (an auxiliary head, pixels only) is from the truth.
+## How it works
 
-| Condition (never seen in training except nominal) | Laps | Mean distance from centre line | Self-estimate error |
+```
+photos ─► COLMAP poses ─► Gaussian splat ─► floor rebuilt from the photos ─► drivable scene
+                                                                                 │
+     cameras rendered from the splat ─► camera-only policy ─► steering, speed ─┐ │
+                  ▲                                                            ▼ ▼
+                  └────────────── MuJoCo moves the car, tyres and collisions ◄───┘
+```
+
+1. **Splat.** `scripts/train_splat.py` trains on gsplat with per-photo exposure and held-out scoring.
+2. **Floor.** Nobody films a floor from 13 cm, so a car-height camera sees haze. The floor is a known plane, so
+   `scripts/bake_floor.py` projects the photos onto it and replaces the haze with flat splats. This is what made the scene drivable.
+3. **Route and collisions.** `scripts/build_house_scene.py` finds the floor, plans a loop that clears the furniture, and turns
+   nearby splats into solid obstacles. `scripts/check_route.py` proves the scene can be driven before any training.
+4. **Policy.** `scripts/train_dagger.py` trains a small CNN by DAgger: an expert that knows the true position labels
+   what the camera-only policy sees. Position never reaches the policy.
+
+## Results
+
+### Driving in the house
+Three policies, trained from different random seeds, 20,000 frames each. Training images had mild
+brightness, colour and blur changes; every other condition below the policy row was new to it. Each seed drives from the same twelve
+fixed starts (six for the reversed lane), some off-centre and turned on purpose; a lap is 17.7 m.
+
+| Condition | Laps | 95% interval | Mean distance from lane centre, per seed |
 |---|---|---|---|
-| Privileged expert (reads true pose) | 6/6 | 5.3 cm | - |
-| **Camera-only policy** | **6/6** | **5.3 cm** | 0.5 cm |
-| Light dimmed to 60% | 3/3 | 7.8 cm | 2.5 cm |
-| Light brightened to 140% | 3/3 | 5.9 cm | 1.9 cm |
-| Camera mount tilted 4° down | 3/3 | 6.0 cm | 6.0 cm |
-| Cameras 2 cm higher | 3/3 | 5.6 cm | 3.9 cm |
-| Slippery floor, friction 0.35 (MuJoCo) | 3/3 | 6.6 cm (expert 6.0) | 0.5 cm |
+| Expert, which reads its true position | 36/36 | 0.90–1.00 | 2.3–2.3 cm |
+| **Camera-only policy** | 36/36 | 0.90–1.00 | 2.2–2.4 cm |
+| Light at 60% | 36/36 | 0.90–1.00 | 2.1–2.3 cm |
+| Light at 140% | 36/36 | 0.90–1.00 | 2.1–2.2 cm |
+| 20% of camera frames dropped | 35/36 | 0.86–1.00 | 2.2–2.4 cm |
+| 100 ms camera delay | 34/36 | 0.82–0.98 | 1.9–3.1 cm |
+| Cameras 2 cm higher | 34/36 | 0.82–0.98 | 3.1–4.4 cm |
+| Servo off centre by 1.25° | 32/36 | 0.75–0.96 | 2.4–2.7 cm |
+| Delay + off-centre servo + 60% light + dropped frames | 34/36 | 0.82–0.98 | 2.3–2.7 cm |
+| Slippery floor (friction 0.35) | 27/36 | 0.59–0.86 | 4.6–5.6 cm |
+| Cameras tilted by 4° | 20/36 | 0.40–0.70 | 3.4–4.9 cm |
+| **Both side cameras dead** | 0/36 | 0.00–0.10 | 10.0–10.9 cm |
+| **Same lane, driven the other way** | 0/18 | 0.00–0.18 | 10.4–11.3 cm |
 
-What it says: from pixels alone the policy matches the expert's line, and none of these shifts
-made it leave the road. The shifts are still too gentle to break it, but they show where the
-damage goes first: a 4° camera tilt makes the policy's own position estimate 12× worse (0.5 →
-6 cm) even while the closed loop holds. That points at camera-mount calibration as the first
-thing to get right on the real car. The real test is M2-M3 on your own capture,
-where off-path views get genuinely worse.
+It holds the expert's line and shrugs off light, delay and dropped frames. It breaks when the cameras tilt, and it fails completely
+without its side cameras or in the other direction, where the expert still finishes 18/18. **So this policy learned one route by
+sight; it did not learn to drive in general.**
 
-### Does it just memorise the loop? (same landmarks, new road shape)
-Same buildings, trees and cones as the training scene; only the road paint changes
-(`scenes/synth_variant1` = oval, `synth_variant3` = mirrored loop). 4 starts each.
+### Does the steering carry over to a real camera?
+A splat was built from one drive of a real robot (TUM RGB-D, `freiburg2_pioneer_slam`). Policies were trained only on its renders
+(three per test route), then shown **real frames from two other drives** (`slam3` and `slam2`) and, separately, the render at the same pose.
 
-| Scene | Expert | Camera-only policy | Policy's own position estimate error |
+| Mean steering error, degrees (25 is full lock) | Drive A, 86 frames | Drive B, 51 frames | Both | 95% interval |
+|---|---|---|---|---|
+| **Policy on real photos** | 4.7 | 9.6 | **6.5** | 2.5 to 10.6 |
+| Policy on renders at the same poses | 4.5 | 6.0 | 5.0 | 2.4 to 7.7 |
+| Best constant steering | 7.9 | 14.7 | 10.4 | 4.4 to 16.4 |
+
+Errors are against the expert, averaged over three seeds. Swapping the render for the real photo costs about 1.5°, nearly all of it on drive B.
+
+**What this does not show.** It is open loop: the policy did not move the robot. Neighbouring frames look alike, so 137 frames count as only
+seven independent blocks, and the gain over constant steering (3.9°, interval −1.2 to 9.0) is encouraging but not yet certain.
+The held-out frames were used to find their own camera poses, never to train the splat or the policy.
+Per-frame numbers are in [results/real_robot](results/real_robot).
+
+### Reconstruction
+| Scene | Test | PSNR | SSIM |
 |---|---|---|---|
-| training loop | 6/6, 5.3 cm | 6/6, 5.3 cm | 0.5 cm |
-| new oval road | 4/4, 3.0 cm | 4/4, 4.0 cm | 1.5 cm |
-| mirrored road | 4/4, 5.1 cm | 4/4, 6.2 cm | 1.7 cm |
+| House, 2.4 M splats, 1,048 training photos | 150 held-out photos | 22.8 | 0.774 |
+| Robot hall, 1.5 M splats, 266 training frames | 39 held-out frames, same drive | 26.6 | 0.859 |
+| Robot hall | all 429 frames of two unseen drives | 20.9 | 0.773 |
 
-It follows the new roads, so it steers by the road, not by remembering landmarks (in this
-synthetic world; the real test is a second route through your filmed place).
+The house score was measured before the floor was rebuilt. The rebuilt floor draws on all nearby photos, held-out ones included, so it is not
+scored. With it, the drivable scene has 4.2 M splats.
 
-### Harder real-car shifts (training loop, 3 starts each, 95% Wilson interval 0.44-1.00 for 3/3)
-| Shift | Laps | Mean / max offset | Own estimate error |
-|---|---|---|---|
-| 100 ms camera latency | 3/3 | 4.3 / 18.7 cm | 0.9 cm |
-| servo trim +0.05 | 3/3 | 4.4 / 18.7 cm | 0.5 cm |
-| latency + trim + 60% light + 20% dropped frames | 3/3 | 5.7 / 18.5 cm | 1.8 cm |
-| **side cameras dead (front only)** | **2/3** | **13.6 / 46.2 cm** | **17.2 cm** |
+The first version, a synthetic scene with known geometry, is written up in [docs/SYNTHETIC_RESULTS.md](docs/SYNTHETIC_RESULTS.md).
 
-The one shift that hurt is losing the side cameras: the policy leans on them to know
-where it is, so a single unplugged camera on the real car is the failure to design for
-(train with random camera dropout, or keep a front-only fallback policy). Small counts:
-3/3 only bounds the lap rate above 44%; run more starts on a GPU before claiming more.
+## Limits
+- The policies learned these particular places. Driving the same lane backwards fails every time (0/18).
+- **The house footage is public, not mine**: Zip-NeRF's `alameda` capture. The size of the house is an estimate (1.44 m per
+  COLMAP unit) from standard counter, table and door heights.
+- The car in the video is a 3D model lit by the splat; the physics car is a 26 cm wheelbase MuJoCo model. No real car has driven yet.
+- Splats are pictures, not surfaces. Obstacles are a height map of splats up to 30 cm, which can miss thin things.
 
-### Real-vs-rendered steering check (geometry only, so far)
-On fake held-out "phone" frames rendered from the ground-truth scene with a wider lens
-and hand-held tilt, the policy's steering on the warped "real" frames matches its steering
-on splat renders (correlation 0.999, mean difference 0.04) and its position estimate is off
-by 0.9 cm. That only proves the pose and warp code; your two held-out passes give the real number.
-
-Videos and plots in `results/`: `dagger_mujoco/` (policy_nominal.mp4, policy_dark_0.6.mp4,
-trajectories.png, metrics.json, policy.pt), `eval_memorisation/`, `eval_shifts/`,
-`real_frame_check_synthetic/`, `demo/`, `views/` (3-camera renders at 0 and +0.3 m off the
-path), `topdown/` (the scene map with route and capture path), `novel_view_demo/`.
-
-## Quickstart
+## Run it
 ```bash
-cd camera-driving-sim
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt            # Mac/CPU; on the 2070 Super add: pip install gsplat nerfstudio
-python scripts/check_env.py                        # what your machine can do + render speed
-python -m pytest -q tests                          # 14 checks
-python scripts/make_synthetic_scene.py --out scenes/synth_loop
-python scripts/render_views.py --scene scenes/synth_loop --offsets -0.3 0 0.3 --out out/views
-python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger     # ~35 min on 4 CPU cores
-python scripts/eval_policy.py --run runs/dagger --scene scenes/synth_variant1 scenes/synth_variant3 --expert
-python scripts/make_demo_video.py --run runs/dagger --scene scenes/synth_loop --out results/demo/demo.mp4
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+python -m pytest -q tests                                  # 22 checks
+python scripts/check_route.py --scene scenes/synth_loop    # physics only, runs on a laptop
+python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger
 ```
+The house and robot splats are too large for git. `cloud/` (Modal) and `hpc3/` (Slurm) hold the jobs that build them; every script
+has `--help` with an example. To use your own place, start with [capture/CAPTURE_GUIDE.md](capture/CAPTURE_GUIDE.md).
 
-## Your own scene (weekend 1)
-1. Film a hallway loop at car-camera height in 3-5 parallel passes: `capture/CAPTURE_GUIDE.md`.
-2. On the 2070 Super (or `hpc3/reconstruct.sbatch`, or a 4090 for ~$1):
-   `bash scripts/reconstruct.sh hallway "capture/hallway/*.mov" 0.15 0.6`
-3. Check it: `python scripts/topdown.py --scene scenes/hallway --out out/hallway.png`
-4. Drive in it: `python scripts/train_dagger.py --scene scenes/hallway --device cuda --out runs/hallway`
-
-## How it fits together
-```
-phone video ──ffmpeg──► sharp frames ──COLMAP──► poses ──splatfacto/gsplat──► splat.ply
-                                                                                │ align_scene.py
-                                                 gravity, ground, scale, route ◄┘
- scenes/<name>/ ─► MuJoCo world: car (wheels, servo, friction) + splat heightfield (walls)
-                 └► camera rig renders (gsplat or torch) ─► camera-only policy ─► steer, speed ─┐
-                                   ▲                                                         │
-                                   └─────────────── MuJoCo steps the car ◄──────────────────┘
-```
-Pictures come from the splat; physics and contacts come from MuJoCo; the policy never sees
-anything but pixels and speed. Privileged state is only for the expert, labels and logging.
-
-## Hardware and cost
-| Machine | What it does here |
+## Contributions
+| Who | What |
 |---|---|
-| Mac (no CUDA) | everything except splat training; torch renderer measured at ~0.1 s per 96×72 camera on 4 CPU cores here; train splats with Brush (Metal) |
-| RTX 2070 Super 8 GB | COLMAP + splatfacto for a hallway-size capture (fits with images ≤1600 px, downscale 2; estimate), gsplat rendering for fast training |
-| HPC3 (free, preemptible) | `hpc3/` Slurm scripts: reconstruction and policy sweeps as job arrays |
-| Cloud | whole M1-M6 plan ≈ $15-20 on a RunPod 4090 ($0.89/h); nothing needs over 24 GB (`cloud/README.md`) |
+| Rishi Madduluri | Project idea and goals, requirements (camera-only, MuJoCo physics, closed loop), direction and review |
+| Claude Code (Anthropic) | Wrote the code, tests and docs, and ran the experiments, under that direction |
 
-## Docs
-- `docs/PLAN.md` milestones M0-M8 (each ends in a number to post) and ambitious extensions.
-- `docs/MILESTONE_PROMPTS.md` paste-ready Claude Code prompts, one per milestone.
-- `docs/RESEARCH.md` Tesla, comma, Waymo, RAD, HUGSIM, Difix3D+, GAE, with sources.
-- `CLAUDE.md` spec and conventions for Claude Code.
-
-## How this was built
-The code, tests and docs in this repository were written with Claude (Anthropic) as an AI coding agent; the results above come from running them.
-
-## Honest limits
-- The policy results above are in a *synthetic* splat (a procedural scene stored as Gaussians), so
-  they prove the pipeline, not real-world transfer. M2-M3 run the same code on your capture.
-- `reconstruct.sh` uses nerfstudio/COLMAP flags from their docs; it was not executed here.
-- Splats are appearance, not surfaces: the MuJoCo heightfield is a proxy built from opaque
-  splat centres (check it with `topdown.py`), and the simulated LiDAR has no material effects.
-- CPU rendering is slow (seconds per training step at large sizes). Use gsplat on a GPU for anything beyond M0.
+## Credits
+- House photos: **Zip-NeRF dataset**, Barron et al., ICCV 2023, `alameda` scene, CC BY 4.0; undistorted copy from **SMERF**, Duckworth et al., 2024.
+- Robot drives: **TUM RGB-D benchmark**, Sturm et al., IROS 2012, CC BY 4.0.
+- Car model: **Car Concept** by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0; badge and plate blanked.
+- [gsplat](https://github.com/nerfstudio-project/gsplat), [COLMAP](https://colmap.github.io), [MuJoCo](https://mujoco.org), [Blender](https://www.blender.org), Depth Anything V2 Small (Apache 2.0), Inter typeface (OFL).
