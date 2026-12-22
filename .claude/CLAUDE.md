@@ -13,7 +13,7 @@ Background and sources: docs/RESEARCH.md.
   `vehicle.py` (kinematic bicycle + servo lag), `mj_vehicle.py` (MuJoCo car: Ackermann servos, RWD with open diff, tyre friction; the default dynamics), `mj_scene.py` (splat -> MuJoCo heightfield obstacles), `track.py` (route), `scene.py` (scene dir +
   novelty score), `env.py` (gymnasium env + privileged pure-pursuit expert), `policy.py`
   (camera-only CNN), `sensors.py` (simulated 2D LiDAR), `scene_synth.py` (procedural test scene).
-- `scripts/` CLI tools (all take `--help`). `tests/` pytest. `hpc3/` Slurm + env. `cloud/` costs + recipe.
+- `scripts/` CLI tools (all take `--help`). `tests/` pytest. `hpc3/` Slurm + env. `cloud/` Modal jobs. `docs/` all guides (`CLOUD.md` costs + recipe, `HPC3.md`).
 - `scenes/<name>/` = scene.ply + scene.json + track.json (+ capture_cams.npy). `runs/` outputs.
 
 ## Conventions (do not break)

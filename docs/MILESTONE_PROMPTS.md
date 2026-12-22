@@ -1,12 +1,12 @@
 # Paste-ready Claude Code prompts, one per milestone
 
-Open Claude Code in this folder (it reads CLAUDE.md first). Paste one prompt at a time.
+Open Claude Code in this folder (it reads .claude/CLAUDE.md first). Paste one prompt at a time.
 Each ends with checks Claude Code must run before saying it's done.
 
 ---
 ## M0 - set up and reproduce (Mac or 2070 Super)
 ```
-Read CLAUDE.md and README.md. Create a Python 3.11 venv, install the deps for this machine
+Read .claude/CLAUDE.md and README.md. Create a Python 3.11 venv, install the deps for this machine
 (Mac: torch from PyPI, no gsplat; 2070 Super: torch CUDA build + gsplat), then run
 scripts/check_env.py and `python -m pytest -q tests`. Regenerate scenes/synth_loop with
 scripts/make_synthetic_scene.py, render views at offsets -0.3 0 0.3, and run
@@ -19,7 +19,7 @@ Done when: all tests pass and the policy laps at least 5 of 6 nominal episodes.
 
 ## M1 - reconstruct my capture
 ```
-I put my capture videos in capture/<NAME>/ (see capture/CAPTURE_GUIDE.md). Camera height
+I put my capture videos in capture/<NAME>/ (see docs/CAPTURE_GUIDE.md). Camera height
 was <H> m, corridor half-width <W> m. Run scripts/reconstruct.sh on the 2070 Super (or write
 and submit the HPC3 job with hpc3/reconstruct.sbatch if VRAM runs out). Fix any flag that the
 installed nerfstudio/COLMAP version rejects, in the script itself. Then check the alignment:

@@ -30,7 +30,7 @@ Compute tiers: **Mac** (everything runs, slowly, with the torch renderer), **207
   path with camera frustums, then the closed-loop drive with chase view, BEV and all cameras.
 
 ## M1 - your first drivable splat (weekend 1, 2070 Super or HPC3, $0)
-- Capture a hallway loop or a campus path at car-camera height (capture/CAPTURE_GUIDE.md).
+- Capture a hallway loop or a campus path at car-camera height (docs/CAPTURE_GUIDE.md).
 - `bash scripts/reconstruct.sh hallway "capture/hallway/*.mov" 0.15 0.6`
 - Basement or hallway whose width changes: film one pass hugging each wall, then
   `ROUTE_TAGS=center` and add `--width-from-passes 0.05` to the align step (or tape-measure

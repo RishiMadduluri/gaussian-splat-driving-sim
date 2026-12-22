@@ -131,7 +131,7 @@ python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger
 python scripts/make_f1_scene.py --circuit Austin --out scenes/f1_austin   # downloads the layout, builds the scene
 ```
 The house and robot splats are too large for git. `cloud/` (Modal) and `hpc3/` (Slurm) hold the jobs that build them; every script
-has `--help` with an example. To use your own place, start with [capture/CAPTURE_GUIDE.md](capture/CAPTURE_GUIDE.md).
+has `--help` with an example. To use your own place, start with [docs/CAPTURE_GUIDE.md](docs/CAPTURE_GUIDE.md).
 
 ## Contributions
 | Who | What |

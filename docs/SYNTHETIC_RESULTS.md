@@ -131,7 +131,7 @@ python scripts/make_demo_video.py --run runs/dagger --scene scenes/synth_loop_hq
 ```
 
 ## Your own scene (weekend 1)
-1. Film a hallway loop at car-camera height in 3-5 parallel passes: `capture/CAPTURE_GUIDE.md`.
+1. Film a hallway loop at car-camera height in 3-5 parallel passes: `docs/CAPTURE_GUIDE.md`.
 2. On the 2070 Super (or `hpc3/reconstruct.sbatch`, or a 4090 for ~$1):
    `bash scripts/reconstruct.sh hallway "capture/hallway/*.mov" 0.15 0.6`
 3. Check it: `python scripts/topdown.py --scene scenes/hallway --out out/hallway.png`
@@ -156,13 +156,13 @@ anything but pixels and speed. Privileged state is only for the expert, labels a
 | Mac (no CUDA) | everything except splat training; torch renderer measured at ~0.1 s per 96×72 camera on 4 CPU cores here; train splats with Brush (Metal) |
 | RTX 2070 Super 8 GB | COLMAP + splatfacto for a hallway-size capture (fits with images ≤1600 px, downscale 2; estimate), gsplat rendering for fast training |
 | HPC3 (free, preemptible) | `hpc3/` Slurm scripts: reconstruction and policy sweeps as job arrays |
-| Cloud | whole M1-M6 plan ≈ $15-20 on a RunPod 4090 ($0.89/h); nothing needs over 24 GB (`cloud/README.md`) |
+| Cloud | whole M1-M6 plan ≈ $15-20 on a RunPod 4090 ($0.89/h); nothing needs over 24 GB (`docs/CLOUD.md`) |
 
 ## Docs
 - `docs/PLAN.md` milestones M0-M8 (each ends in a number to post) and ambitious extensions.
 - `docs/MILESTONE_PROMPTS.md` paste-ready Claude Code prompts, one per milestone.
 - `docs/RESEARCH.md` Tesla, comma, Waymo, RAD, HUGSIM, Difix3D+, GAE, with sources.
-- `CLAUDE.md` spec and conventions for Claude Code.
+- `.claude/CLAUDE.md` spec and conventions for Claude Code.
 
 ## How this was built
 The code, tests and docs in this repository were written with Claude (Anthropic) as an AI coding agent; the results above come from running them.

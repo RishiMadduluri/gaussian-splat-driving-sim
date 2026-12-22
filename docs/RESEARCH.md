@@ -37,7 +37,7 @@ Read Dec 21, 2026. Each claim says where it came from. "KB" = Rishi's knowledge 
 
 ## 2. The core technical problem: views the camera never saw
 A splat is only trustworthy near where the capture camera went. The car will leave that path (that is what driving is). Counter-measures, cheapest first:
-1. **Capture design** (biggest win, $0): record at the car's camera height, in several parallel passes across the corridor width, plus slow yaw sweeps at bends; walk both directions. See `capture/CAPTURE_GUIDE.md`.
+1. **Capture design** (biggest win, $0): record at the car's camera height, in several parallel passes across the corridor width, plus slow yaw sweeps at bends; walk both directions. See `docs/CAPTURE_GUIDE.md`.
 2. **Capture with the rig itself:** mount 3 phones/cameras in the same layout as the car rig, so side cameras' views are in the training set (the synthetic run shows side cameras at novelty ~1.9 when only a forward phone was used).
 3. **Measure it:** `novel_view_eval.py` on held-out passes gives PSNR vs distance; set the sim's `novelty_limit` and corridor width from that curve.
 4. **Regularise the splat:** depth priors (DA3 depth), a flat-ground constraint (HUGSIM's multi-plane ground, RAD's road mesh), MCMC densification (gsplat), appearance embeddings for exposure changes.
