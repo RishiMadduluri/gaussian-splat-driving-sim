@@ -1,0 +1,58 @@
+{
+ "frames": [
+  86,
+  51
+ ],
+ "seeds": [
+  3,
+  3
+ ],
+ "per_drive_real_error": [
+  4.68,
+  9.59
+ ],
+ "per_drive_constant_error": [
+  7.92,
+  14.69
+ ],
+ "real_vs_expert": {
+  "mean": 6.51,
+  "ci95": [
+   2.47,
+   10.55
+  ],
+  "blocks": 7
+ },
+ "render_vs_expert": {
+  "mean": 5.03,
+  "ci95": [
+   2.37,
+   7.7
+  ],
+  "blocks": 7
+ },
+ "real_vs_render": {
+  "mean": 3.9,
+  "ci95": [
+   2.32,
+   5.48
+  ],
+  "blocks": 7
+ },
+ "constant_vs_expert": {
+  "mean": 10.44,
+  "ci95": [
+   4.44,
+   16.44
+  ],
+  "blocks": 7
+ },
+ "gain_over_constant": {
+  "mean": 3.93,
+  "ci95": [
+   -1.17,
+   9.03
+  ],
+  "blocks": 7
+ }
+}

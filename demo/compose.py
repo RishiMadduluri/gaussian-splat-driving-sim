@@ -74,7 +74,7 @@ def scene_frame(i):
     f = G["S"]["frames"][i]; bg = cv2.imread(f"{G['dir']}/rgb/{i:05d}.jpg")[..., ::-1].astype(np.float32) / 255
     if f.get("car") is None: return bg
     dep = np.load(f"{G['dir']}/depth/{i:05d}.npz")["z"].astype(np.float32); fl = floor_mask(f, dep)
-    if f["shot"] in ("lap", "hero"):
+    if f["shot"] == "lap":
         m = (ribbon(f, float(np.interp(f["t"], G["t"], G["rec"]["act_steer"]))) * fl)[..., None]; bg = bg * (1 - .72 * m) + np.array(CY) / 255 * .72 * m + .10 * m
     if f["shot"] == "top": bg = trail(f, bg)
     car = load_car(i)
@@ -135,7 +135,11 @@ def overlay(i, img):
         a = float(np.clip(min((f["i"] - 14) / 18, (f["n"] - f["i"]) / 12), 0, 1))
         text(im, (96, H - 236), C.get("title", ""), 76, 700, a=a); text(im, (98, H - 136), C.get("sub", ""), 34, 450, a=a)
     elif f["shot"] == "lap": text(im, (48, 44), C.get("title", ""), 38, 650, a=a); text(im, (48, 96), C.get("sub", ""), 25, 450, a=a); hud(im, f)
-    elif f["shot"] == "top": text(im, (72, 64), C.get("title", ""), 46, 680, a=a); [text(im, (72, 150 + 92 * j), s[0], 44, 680, fill=CY, a=a) or text(im, (72, 202 + 92 * j), s[1], 22, 450, a=a) for j, s in enumerate(C.get("rows", []))]
+    elif f["shot"] == "top":        # the unfilmed corner of the house is empty: darken it and put the numbers there
+        x, y = np.meshgrid(np.linspace(0, 1, W), np.linspace(0, 1, H)); m = np.clip(1.35 - np.hypot((x - 1.0) / 0.50, (y - 0.95) / 0.72), 0, 1); m = m * m * (3 - 2 * m)
+        ov = np.zeros((H, W, 4), np.uint8); ov[..., :3] = (9, 11, 15); ov[..., 3] = (m * 245).astype(np.uint8); im.alpha_composite(Image.fromarray(ov)); X, Y = W - 640, H - 474
+        text(im, (X, Y), C.get("title", ""), 46, 680, a=a)
+        for j, s in enumerate(C.get("rows", [])): text(im, (X, Y + 82 + 108 * j), s[0], 52, 680, fill=CY, a=a); text(im, (X, Y + 142 + 108 * j), s[1], 25, 450, a=a)
     else: text(im, (72, H - 170), C.get("title", ""), 52, 680, a=a); text(im, (74, H - 100), C.get("sub", ""), 28, 450, a=a)
     o = np.array(im.convert("RGB"))
     if i < 12: o = (o * (i / 12)).astype(np.uint8)

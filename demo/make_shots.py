@@ -47,6 +47,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scene", required=True); ap.add_argument("--rec", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--rig"); ap.add_argument("--size", type=int, nargs=2, default=[1920, 1080]); ap.add_argument("--samples", type=int, default=96)
+    ap.add_argument("--chase", type=float, nargs=3, default=[0.80, 0.47, 0.62], help="chase camera: metres behind, metres up, metres ahead it looks")
+    ap.add_argument("--hero", type=float, nargs=3, default=[11.0, 12.35, 12.0], help="lap time the hero shot starts, ends, and where its camera waits")
     a = ap.parse_args(); W, H = a.size; lap = Lap(a.rec); tr = Track.load(os.path.join(a.scene, "track.json")); F = []
     foc = lambda deg: H / 2 / np.tan(np.radians(deg) / 2)
 
@@ -61,14 +63,14 @@ def main():
     n = int(5.0 * FPS); u = np.linspace(0, 1, n); s = tr.length * (0.02 + 0.30 * u)
     P = np.c_[tr.point_at(s)[0], 1.15 - 0.45 * ease(u)]; Q = np.c_[tr.point_at(s + 1.6)[0], 0.75 - 0.35 * ease(u)]
     add("reveal", smooth_cams(P, Q, 14), fov=68, grow=np.round(ease(np.clip((u - 0.12) / 0.6, 0, 1)), 4).tolist())
-    # 2 hero: low, in front of the car, looking back at it
-    n = int(4.5 * FPS); t = np.linspace(0.6, 0.6 + 4.5 * 0.55, n); pos, tgt = [], []
+    # 2 hero: a low camera on the floor near the lane; the car drives up to it in slow motion
+    n = int(4.5 * FPS); t0, t1, tc = a.hero; t = np.linspace(t0, t1, n); (x, y, h), _, _ = lap.car(tc); pos, tgt = [], []
     for k, q in enumerate(t):
-        w = k / n; (x, y, h), _, _ = lap.car(q); p = lap.along(q, 1.05 - 0.15 * w); side = np.array([-np.sin(h), np.cos(h)]) * (0.16 - 0.32 * w)
-        pos.append([*(p + side), 0.17 + 0.10 * w]); tgt.append([x + .12 * np.cos(h), y + .12 * np.sin(h), 0.075])
-    add("hero", smooth_cams(pos, tgt, 9), t, fov=40)
+        w = ease(k / n); b = h + np.radians(25 + 6 * w); (cx, cy, ch), _, _ = lap.car(q); r = 1.12 - 0.10 * w
+        pos.append([x + r * np.cos(b), y + r * np.sin(b), 0.20 + 0.10 * w]); tgt.append([cx + .12 * np.cos(ch), cy + .12 * np.sin(ch), 0.11])
+    add("hero", smooth_cams(pos, tgt, 9), t, fov=46)
     # 3 full lap, chase view, real time
-    t = np.arange(0, lap.T, 1 / FPS); pos = [[*lap.along(q, -0.80), 0.47] for q in t]; tgt = [[*lap.along(q, 0.62), 0.06] for q in t]
+    t = np.arange(0, lap.T, 1 / FPS); back, up, ahead = a.chase; pos = [[*lap.along(q, -back), up] for q in t]; tgt = [[*lap.along(q, ahead), 0.06] for q in t]
     add("lap", smooth_cams(pos, tgt, 7), t, fov=58)
     # 4 dollhouse: from above, with the ceiling cut away by the near plane
     n = int(6 * FPS); u = np.linspace(0, 1, n); t = np.linspace(0, lap.T, n); c = (tr.xy.min(0) + tr.xy.max(0)) / 2; pos = []; cams = []

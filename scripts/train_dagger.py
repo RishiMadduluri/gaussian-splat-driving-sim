@@ -24,6 +24,7 @@ from splatdrive.augment import camera_aug  # noqa: E402
 from splatdrive import Rig, Scene
 from splatdrive.env import PurePursuitExpert, SplatDriveEnv
 from splatdrive.policy import DrivingPolicy
+from splatdrive.track import Track
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scene", default="scenes/synth_loop")
@@ -44,6 +45,9 @@ ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--aug", default="light", choices=["light", "camera"],
                 help="camera: also vary gamma, colour balance, sharpness, noise and hidden patches, for transfer to real cameras")
+ap.add_argument("--also", nargs="*", default=[], help="more routes through the same splat (scene folders); training episodes take turns")
+ap.add_argument("--randomize", action="store_true",
+                help="each episode gets its own camera tilt (+-3 deg), camera height (+-2 cm) and floor grip (0.4-1), and 10%% of training images lose the side cameras")
 ap.add_argument("--out", default="runs/dagger")
 a = ap.parse_args()
 
@@ -67,7 +71,11 @@ def make_env(**kw):
 
 
 env = make_env(max_steps=a.steps, start_lat_std=0.35 * hw, start_yaw_std_deg=12, offroad_margin=0.3 * hw)
-expert = PurePursuitExpert(env)
+envs = [env]
+for d in a.also:
+    main_scene, scene = scene, Scene(scene.g, Track.load(os.path.join(d, "track.json")), json.load(open(os.path.join(d, "scene.json"))))
+    envs.append(make_env(max_steps=a.steps, start_lat_std=0.35 * hw, start_yaw_std_deg=12, offroad_margin=0.3 * hw)); scene = main_scene
+experts = [PurePursuitExpert(e) for e in envs]
 policy = DrivingPolicy(len(rig.cams)).to(dev)
 opt = torch.optim.AdamW(policy.parameters(), lr=1e-3, weight_decay=1e-4)
 D = {"img": [], "speed": [], "act": [], "aux": []}
@@ -78,7 +86,11 @@ def collect(beta: float, noise: float, n_eps: int):
     """Roll out; execute expert w.p. beta (plus noise), else the learner. Label with the expert."""
     stats = []
     for ep in range(n_eps):
-        seed, tr = int(rng.integers(1 << 30)), scene.track       # open routes start anywhere too, not only at the beginning
+        env, expert = envs[ep % len(envs)], experts[ep % len(envs)]
+        if a.randomize:
+            env.perturb = {"dpitch_deg": float(rng.uniform(-3, 3)), "dz": float(rng.uniform(-0.02, 0.02))}
+            if hasattr(env.car, "model"): env.car.model.geom_friction[:, 0] = rng.uniform(0.4, 1.0)
+        seed, tr = int(rng.integers(1 << 30)), env.scene.track       # open routes start anywhere too, not only at the beginning
         obs, info = env.reset(seed=seed, options=None if tr.closed else {"s0": float(rng.uniform(0, 0.8 * tr.length))})
         for t in range(a.steps):
             st = env.state()
@@ -115,6 +127,8 @@ def train(epochs: int):
             x = DrivingPolicy.preprocess(img[b].to(dev))
             if a.aug == "camera":
                 x = camera_aug(x + 0.5) - 0.5
+            if a.randomize and x.shape[1] > 1:
+                x[torch.rand(len(b), device=dev) < 0.1, 1:] = -0.5
             # photometric augmentation: brightness/contrast per sample (cheap robustness)
             g = (1 + 0.25 * (torch.rand(len(b), 1, 1, 1, 1, device=dev) - 0.5))
             x = (x + 0.5) * g - 0.5 + 0.05 * (torch.rand(len(b), 1, 1, 1, 1, device=dev) - 0.5)

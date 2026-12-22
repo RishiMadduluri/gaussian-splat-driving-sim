@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from compose import CY, fade, text  # noqa: E402
+from compose import CY, card, fade, font, text  # noqa: E402
 
 W, H, FPS, AMB, GREY, MAX = 1920, 1080, 30, (255, 176, 64), (190, 194, 202), 25.0
 PW, PH, PX, PY = 800, 600, 144, 150          # photo panels
@@ -31,7 +31,7 @@ def main():
         k = min(n - 1, i // a.hold); im = Image.new("RGBA", (W, H), (11, 13, 17, 255)); al = fade(i, total, 12, 12); w = ims[k].width // 2
         text(im, (GX, 34), C.get("title", ""), 44, 680, a=al, shadow=False); text(im, (GX, 92), C.get("sub", ""), 25, 450, GREY, al, shadow=False)
         for j, (lab, col) in enumerate((("Real robot camera, a drive the model never saw", AMB), ("Splat render, same pose", CY))):
-            X = PX + j * (PW + 32); im.paste(ims[k].crop((j * w, 0, j * w + w, ims[k].height)).resize((PW, PH), Image.LANCZOS), (X, PY)); text(im, (X + 18, PY + 14), lab, 24, 620, col)
+            X = PX + j * (PW + 32); im.paste(ims[k].crop((j * w, 0, j * w + w, ims[k].height)).resize((PW, PH), Image.LANCZOS), (X, PY)); card(im, [X + 14, PY + 14, X + 46 + font(24, 620).getlength(lab), PY + 58], 12, 190); text(im, (X + 30, PY + 22), lab, 24, 620, col, shadow=False)
         d = ImageDraw.Draw(im); d.line([(GX, y(0)), (GX + GW, y(0))], fill=(70, 74, 82), width=1)
         for v in (top, -top): text(im, (GX - 14, y(v)), f"{v:+.0f}°", 20, 450, GREY, anchor="rm", shadow=False)
         big = Image.new("RGBA", (W * 2, (GH + 60) * 2)); q = ImageDraw.Draw(big)

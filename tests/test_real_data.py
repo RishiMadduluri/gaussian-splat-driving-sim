@@ -96,3 +96,9 @@ def test_a_car_that_cannot_move_ends_the_episode_as_a_crash():
         _, _, term, trunc, info = e.step(np.array([0.0, 0.5])); n += 1
         if term or trunc: break
     assert term and info["stuck"] and info["crashed"] and n * e.vp.dt < 1.2
+
+
+def test_pooling_averages_seeds_before_counting_samples():
+    from pool_real_frames import pool
+    r = np.random.default_rng(0); d = r.normal(5, 1, (1, 80)); one, copies = pool([d]), pool([np.repeat(d, 3, 0)])
+    assert one == copies and one["blocks"] == 4 and one["ci95"][0] < 5 < one["ci95"][1]

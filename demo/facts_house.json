@@ -1,0 +1,36 @@
+{
+ "reveal": {
+  "title": "A real house, rebuilt from photos",
+  "sub": "1,048 photos become 4.2 million Gaussian splats"
+ },
+ "hero": {
+  "title": "A small car learns to drive in it",
+  "sub": "three cameras and its own speed. No LiDAR, no map, no position."
+ },
+ "lap": {
+  "title": "Closed loop, one take, real time",
+  "sub": "camera-only policy, MuJoCo physics, splat rendering"
+ },
+ "top": {
+  "title": "One full lap",
+  "rows": [
+   [
+    "17.7 m",
+    "in 15.3 seconds"
+   ],
+   [
+    "2.1 cm",
+    "mean distance from the lane centre"
+   ],
+   [
+    "30 / 30",
+    "laps finished, 3 training seeds"
+   ]
+  ]
+ },
+ "real": {
+  "title": "Does it transfer to a real camera?",
+  "sub": "Trained only on renders, tested on real photos from robot drives it never saw (TUM RGB-D). One of two drives shown.",
+  "stat": "both drives: 6.5° mean error, constant steering 10.4°"
+ }
+}
