@@ -1,0 +1,98 @@
+{
+ "austin/policy/nominal": {
+  "laps": 35,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "11/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.86,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   5.1,
+   5.3,
+   5.0
+  ]
+ },
+ "saopaulo/policy/nominal": {
+  "laps": 36,
+  "episodes": 36,
+  "per_seed": [
+   "12/12",
+   "12/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.9,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   3.3,
+   3.5,
+   3.4
+  ]
+ },
+ "spa/policy/nominal": {
+  "laps": 35,
+  "episodes": 36,
+  "per_seed": [
+   "11/12",
+   "12/12",
+   "12/12"
+  ],
+  "wilson95": [
+   0.86,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   5.7,
+   5.9,
+   5.7
+  ]
+ },
+ "austin/expert/nominal": {
+  "laps": 12,
+  "episodes": 12,
+  "per_seed": [
+   "12/12"
+  ],
+  "wilson95": [
+   0.76,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   5.1
+  ]
+ },
+ "spa/expert/nominal": {
+  "laps": 12,
+  "episodes": 12,
+  "per_seed": [
+   "12/12"
+  ],
+  "wilson95": [
+   0.76,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   5.7
+  ]
+ },
+ "saopaulo/expert/nominal": {
+  "laps": 12,
+  "episodes": 12,
+  "per_seed": [
+   "12/12"
+  ],
+  "wilson95": [
+   0.76,
+   1.0
+  ],
+  "mean_abs_lat_cm": [
+   3.2
+  ]
+ }
+}

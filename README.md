@@ -16,6 +16,7 @@ insets are the exact images it was given.
 | | |
 |---|---|
 | **36/36 laps** | camera-only policy in the house, 3 training seeds (95% interval 0.90–1.00) |
+| **106/108 laps** | on three miniature circuits it never trained on, with real layouts and generated scenery (95% interval 0.93–0.99) |
 | **6.5° on real photos** | steering error on 137 real robot-camera frames from two drives never used for training; constant steering gives 10.4° |
 | **22.8 dB PSNR** | splat against 150 held-out photos of the house |
 
@@ -66,6 +67,25 @@ practice fixed both. The delay, servo and dropped-frame rows are the fair test o
 **Still true:** both directions were practised, so this shows it can learn more than one route, not that it can drive a house it has never
 seen. The slippery floor is mostly a grip limit: from the same twelve starts the expert finishes only 8. The video's lap was driven by version 1.
 
+### Can it drive a track it has never seen?
+[![The car on a miniature Circuit of the Americas](results/demo_circuits/demo_preview.gif)](results/demo_circuits/demo.mp4)
+
+[Watch](results/demo_circuits/demo.mp4) (53 s). One policy was trained on six miniature circuits (Silverstone, Monza, Red Bull Ring, Catalunya,
+Melbourne and Budapest, both directions, varied cameras and grip), then driven on three it never trained on. Three training seeds, twelve
+fixed starts each. The preview is sped up; the driving in the video is in real time.
+
+| Unseen circuit | Lap | Camera-only policy | 95% interval | Expert, which reads its true position |
+|---|---|---|---|---|
+| Circuit of the Americas, 19 bends, 1:61 | 90 m | 35/36 | 0.86–1.00 | 12/12 |
+| Spa-Francorchamps, 1:125 | 55 m | 35/36 | 0.86–1.00 | 12/12 |
+| Interlagos, 1:45 | 96 m | 36/36 | 0.90–1.00 | 12/12 |
+| **All three** | | **106/108** | 0.93–0.99 | 36/36 |
+
+**What is real here:** the shape of each lap, from the real circuit's centreline. **What is not:** all scenery is generated, the ground is flat,
+the road is 0.64 m wide rather than to scale, and hairpins too tight for the car were opened up (moving the road by up to 45.3 cm). All nine circuits share the
+same generator and look, so this shows it can drive a new layout, not a new kind of place. Only normal conditions were tested on the
+unseen circuits. Numbers per seed: [results/circuits/heldout.json](results/circuits/heldout.json).
+
 ### Does the steering carry over to a real camera?
 A splat was built from one drive of a real robot (TUM RGB-D, `freiburg2_pioneer_slam`). Policies were trained only on its renders
 (three per test route), then shown **real frames from two other drives** (`slam3` and `slam2`) and, separately, the render at the same pose.
@@ -96,7 +116,7 @@ scored. With it, the drivable scene has 4.2 M splats.
 The first version, a synthetic scene with known geometry, is written up in [docs/SYNTHETIC_RESULTS.md](docs/SYNTHETIC_RESULTS.md).
 
 ## Limits
-- The house policies learned this one house. Version 1 failed the same lane backwards every time (0/18); version 2 drives it only because it practised it (18/18).
+- No policy has been tested in a real place it was not trained in. The house policies learned this one house. Version 1 failed the same lane backwards every time (0/18); version 2 drives it only because it practised it (18/18).
 - **The house footage is public, not mine**: Zip-NeRF's `alameda` capture. The size of the house is an estimate (1.44 m per
   COLMAP unit) from standard counter, table and door heights.
 - The car in the video is a 3D model lit by the splat; the physics car is a 26 cm wheelbase MuJoCo model. No real car has driven yet.
@@ -108,6 +128,7 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r requirement
 python -m pytest -q tests                                  # 24 checks
 python scripts/check_route.py --scene scenes/synth_loop    # physics only, runs on a laptop
 python scripts/train_dagger.py --scene scenes/synth_loop --out runs/dagger
+python scripts/make_f1_scene.py --circuit Austin --out scenes/f1_austin   # downloads the layout, builds the scene
 ```
 The house and robot splats are too large for git. `cloud/` (Modal) and `hpc3/` (Slurm) hold the jobs that build them; every script
 has `--help` with an example. To use your own place, start with [capture/CAPTURE_GUIDE.md](capture/CAPTURE_GUIDE.md).
@@ -121,5 +142,7 @@ has `--help` with an example. To use your own place, start with [capture/CAPTURE
 ## Credits
 - House photos: **Zip-NeRF dataset**, Barron et al., ICCV 2023, `alameda` scene, CC BY 4.0; undistorted copy from **SMERF**, Duckworth et al., 2024.
 - Robot drives: **TUM RGB-D benchmark**, Sturm et al., IROS 2012, CC BY 4.0.
+- Circuit centrelines: **TUM racetrack-database**, Heilmeier et al., LGPL-3.0, traced from **OpenStreetMap** data (© OpenStreetMap contributors, ODbL); downloaded when
+  a scene is built, not stored here. Circuit names only identify the layouts; there is no link to the circuits or to Formula 1.
 - Car model: **Car Concept** by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0; badge and plate blanked.
 - [gsplat](https://github.com/nerfstudio-project/gsplat), [COLMAP](https://colmap.github.io), [MuJoCo](https://mujoco.org), [Blender](https://www.blender.org), Depth Anything V2 Small (Apache 2.0), Inter typeface (OFL).
