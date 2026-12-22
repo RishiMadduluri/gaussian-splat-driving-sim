@@ -1,0 +1,51 @@
+{
+ "metres_per_unit": 1.44,
+ "scale_source": "estimate from standard furniture heights in the splat's depth (kitchen counter 0.91 m, table 0.75 m, door 2.03 m gave 1.41-1.47)",
+ "waypoints": [
+  [
+   -3.744,
+   0.798
+  ],
+  [
+   -5.826,
+   0.72
+  ],
+  [
+   -5.904,
+   -0.864
+  ],
+  [
+   -5.538,
+   -3.744
+  ],
+  [
+   -4.32,
+   -5.118
+  ],
+  [
+   -3.024,
+   -4.32
+  ],
+  [
+   -2.304,
+   -2.304
+  ],
+  [
+   -0.654,
+   -2.016
+  ],
+  [
+   -0.72,
+   -0.288
+  ],
+  [
+   -1.518,
+   0.576
+  ]
+ ],
+ "car_half_width": 0.1,
+ "max_half_width": 0.32,
+ "clear_m": 0.55,
+ "source": "Zip-NeRF 'alameda' (CC BY 4.0)",
+ "stiffness": 9
+}

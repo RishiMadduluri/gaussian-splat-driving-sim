@@ -1,0 +1,53 @@
+{
+ "name": "alameda",
+ "scale_preset": "rc",
+ "scale": 1.0,
+ "ground_z": 0.0,
+ "bg": [
+  0,
+  0,
+  0
+ ],
+ "ply": "scene.ply",
+ "T_world_from_ply": [
+  [
+   1.1120794235367104,
+   0.3216847041234249,
+   -0.8563867741151092,
+   -5.307721462770375
+  ],
+  [
+   0.9146295475862627,
+   -0.41783021083957894,
+   1.0307621964313114,
+   -1.4969242993679008
+  ],
+  [
+   -0.01822488486675343,
+   -1.3399764423461997,
+   -0.5270018856975905,
+   1.3203217430226895
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "scale_source": "estimate from standard furniture heights in the splat's depth (kitchen counter 0.91 m, table 0.75 m, door 2.03 m gave 1.41-1.47)",
+ "source": "Zip-NeRF 'alameda' (CC BY 4.0)",
+ "route": {
+  "route_m": 17.7,
+  "min_clearance_m": 0.198,
+  "median_clearance_m": 0.416,
+  "min_turn_radius_m": 0.827,
+  "half_width_m": [
+   0.102,
+   0.247,
+   0.32
+  ],
+  "floor_inliers": 58235,
+  "median_camera_height_m": 1.33
+ }
+}

@@ -20,6 +20,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from splatdrive.augment import camera_aug  # noqa: E402
 from splatdrive import Rig, Scene
 from splatdrive.env import PurePursuitExpert, SplatDriveEnv
 from splatdrive.policy import DrivingPolicy
@@ -41,6 +42,8 @@ ap.add_argument("--backend", default="auto")
 ap.add_argument("--device", default="auto")
 ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--aug", default="light", choices=["light", "camera"],
+                help="camera: also vary gamma, colour balance, sharpness, noise and hidden patches, for transfer to real cameras")
 ap.add_argument("--out", default="runs/dagger")
 a = ap.parse_args()
 
@@ -109,6 +112,8 @@ def train(epochs: int):
         for i in range(0, n, 64):
             b = perm[i:i + 64]
             x = DrivingPolicy.preprocess(img[b].to(dev))
+            if a.aug == "camera":
+                x = camera_aug(x + 0.5) - 0.5
             # photometric augmentation: brightness/contrast per sample (cheap robustness)
             g = (1 + 0.25 * (torch.rand(len(b), 1, 1, 1, 1, device=dev) - 0.5))
             x = (x + 0.5) * g - 0.5 + 0.05 * (torch.rand(len(b), 1, 1, 1, 1, device=dev) - 0.5)

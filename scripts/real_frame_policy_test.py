@@ -36,6 +36,14 @@ from splatdrive.policy import DrivingPolicy
 from splatdrive.rig import rot_z
 
 
+def block_ci(x, block=20):
+    """95% interval of the mean of x. Neighbouring video frames are alike, so averages of consecutive
+    blocks (not single frames) count as the independent samples in a t-interval."""
+    from scipy.stats import t
+    x = np.asarray(x, float); k = max(2, len(x) // block); m = np.array([b.mean() for b in np.array_split(x, k)])
+    h = t.ppf(0.975, k - 1) * m.std(ddof=1) / np.sqrt(k); return [float(x.mean() - h), float(x.mean() + h)]
+
+
 class _StubEnv:  # just what PurePursuitExpert needs
     def __init__(self, scene, vp):
         self.scene, self.vp = scene, vp
@@ -140,6 +148,10 @@ def main():
                "steer_corr_real_vs_render": corr(sr, sn), "steer_corr_real_vs_expert": corr(sr, se),
                "lat_est_abs_err_real_m": float(np.abs(col("lat_est_real_m") - lt).mean()),
                "lat_est_abs_err_render_m": float(np.abs(col("lat_est_render_m") - lt).mean())}
+    # A policy that ignored its images could do no better than the best constant (chosen here with hindsight).
+    summary.update(baseline_constant_steer_abs_err=float(np.abs(se - np.median(se)).mean()), baseline_centre_lat_abs_err_m=float(np.abs(lt).mean()),
+                   ci95_real_vs_expert=block_ci(np.abs(sr - se)), ci95_real_vs_render=block_ci(np.abs(sr - sn)),
+                   ci95_gain_over_constant=block_ci(np.abs(se - np.median(se)) - np.abs(sr - se)))
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=1)
     for k, v in summary.items():
         print(f"{k:34s} {v:.4f}" if isinstance(v, float) else f"{k:34s} {v}")

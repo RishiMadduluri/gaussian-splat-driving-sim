@@ -1,0 +1,37 @@
+{
+ "cameras": [
+  {
+   "name": "front",
+   "x": 0.165,
+   "y": 0.0,
+   "z": 0.128,
+   "yaw_deg": 0,
+   "pitch_deg": 8,
+   "hfov_deg": 100,
+   "width": 128,
+   "height": 96
+  },
+  {
+   "name": "left",
+   "x": 0.135,
+   "y": 0.032,
+   "z": 0.128,
+   "yaw_deg": 65,
+   "pitch_deg": 8,
+   "hfov_deg": 100,
+   "width": 128,
+   "height": 96
+  },
+  {
+   "name": "right",
+   "x": 0.135,
+   "y": -0.032,
+   "z": 0.128,
+   "yaw_deg": -65,
+   "pitch_deg": 8,
+   "hfov_deg": 100,
+   "width": 128,
+   "height": 96
+  }
+ ]
+}
